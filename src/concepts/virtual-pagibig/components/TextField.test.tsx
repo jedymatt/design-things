@@ -53,6 +53,7 @@ it("lets a long word in a hint or an error wrap instead of widening the page", (
   const input = screen.getByLabelText("Email address");
   const [hintId, errorId] = (input.getAttribute("aria-describedby") ?? "").split(" ");
   expect(document.getElementById(hintId)?.className).toContain("break-words");
+  // The error is a grid whose text column can shrink below its longest word.
   expect(document.getElementById(errorId)?.className).toContain("break-words");
-  expect(document.getElementById(errorId)?.className).toContain("min-w-0");
+  expect(document.getElementById(errorId)?.className).toContain("minmax(0,1fr)");
 });

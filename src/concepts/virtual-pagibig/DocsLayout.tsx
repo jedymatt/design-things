@@ -6,7 +6,7 @@ import "./theme.css";
 /** Plain documentation chrome: no Pag-IBIG header or footer, nothing that looks like the app. */
 export function DocsLayout() {
   return (
-    <div className="vp flex min-h-dvh flex-col bg-ground font-sans text-body text-ink">
+    <div className="vp isolate flex min-h-dvh flex-col bg-ground font-sans text-body text-ink">
       <header className="border-b border-line">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 pt-3 lg:pt-0">
           <Link to="/" className="font-semibold">

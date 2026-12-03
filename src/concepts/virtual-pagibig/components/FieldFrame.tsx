@@ -1,35 +1,38 @@
+import { Field } from "@base-ui/react/field";
 import { CircleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 
 type FieldFrameProps = {
-  id: string;
   label: string;
   hint?: string;
   error?: string;
   children: ReactNode;
 };
 
-/** Visible label above the control; hint and error under it. */
-export function FieldFrame({ id, label, hint, error, children }: FieldFrameProps) {
+/**
+ * Base UI's Field around one control: visible label above, hint and error under it.
+ * Field ties the label to the control and lists the hint, then the error, in its
+ * aria-describedby, and marks it invalid while there is an error.
+ */
+export function FieldFrame({ label, hint, error, children }: FieldFrameProps) {
   return (
-    <div>
-      <label htmlFor={id} className="block text-label">
-        {label}
-      </label>
+    <Field.Root invalid={Boolean(error)}>
+      <Field.Label className="block text-label">{label}</Field.Label>
       <div className="mt-2">{children}</div>
       {hint && (
-        <p id={`${id}-hint`} className="mt-2 text-label font-normal break-words text-ink-muted">
+        <Field.Description className="mt-2 text-label font-normal break-words text-ink-muted">
           {hint}
-        </p>
+        </Field.Description>
       )}
       {error && (
-        <p className="mt-2 flex items-start gap-2 text-label text-danger">
-          <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" strokeWidth={2} />
-          <span id={`${id}-error`} className="min-w-0 break-words">
-            {error}
-          </span>
-        </p>
+        <Field.Error
+          match
+          className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-2 text-label break-words text-danger"
+        >
+          <CircleAlert aria-hidden className="mt-0.5 size-4" strokeWidth={2} />
+          <span>{error}</span>
+        </Field.Error>
       )}
-    </div>
+    </Field.Root>
   );
 }

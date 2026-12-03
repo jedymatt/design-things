@@ -4,14 +4,14 @@ import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { DISCLAIMER_STORAGE_KEY, Disclaimer } from "./Disclaimer.tsx";
 
-const dialog = () => document.querySelector("dialog")!;
+const dialog = () => screen.queryByRole("dialog");
 
 beforeEach(() => sessionStorage.clear());
 afterEach(() => vi.restoreAllMocks());
 
 it("opens on a first visit", () => {
   render(<Disclaimer />);
-  expect(dialog().open).toBe(true);
+  expect(dialog()).not.toBeNull();
   expect(
     screen.getByRole("dialog", { name: "This is not the official Virtual Pag-IBIG" }),
   ).toBeTruthy();
@@ -20,11 +20,11 @@ it("opens on a first visit", () => {
 it("closes on 'I understand' and stays closed for the session", async () => {
   const { unmount } = render(<Disclaimer />);
   await userEvent.click(screen.getByRole("button", { name: "I understand" }));
-  expect(dialog().open).toBe(false);
+  expect(dialog()).toBeNull();
   expect(sessionStorage.getItem(DISCLAIMER_STORAGE_KEY)).toBe("1");
   unmount();
   render(<Disclaimer />);
-  expect(dialog().open).toBe(false);
+  expect(dialog()).toBeNull();
 });
 
 it("still opens and closes when storage throws", async () => {
@@ -35,9 +35,9 @@ it("still opens and closes when storage throws", async () => {
     throw new Error("blocked");
   });
   render(<Disclaimer />);
-  expect(dialog().open).toBe(true);
+  expect(dialog()).not.toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "I understand" }));
-  expect(dialog().open).toBe(false);
+  expect(dialog()).toBeNull();
 });
 
 it("opens once under StrictMode without throwing", () => {
@@ -46,14 +46,21 @@ it("opens once under StrictMode without throwing", () => {
       <Disclaimer />
     </StrictMode>,
   );
-  expect(document.querySelectorAll("dialog")).toHaveLength(1);
-  expect(dialog().open).toBe(true);
+  expect(screen.getAllByRole("dialog")).toHaveLength(1);
+  expect(dialog()).not.toBeNull();
 });
 
-it("counts Escape as acknowledging it", () => {
+it("counts Escape as acknowledging it", async () => {
   render(<Disclaimer />);
-  dialog().close(); // what the browser does on Escape
+  await userEvent.keyboard("{Escape}");
   expect(sessionStorage.getItem(DISCLAIMER_STORAGE_KEY)).toBe("1");
+  expect(dialog()).toBeNull();
+});
+
+it("stays open on a click outside it", async () => {
+  render(<Disclaimer />);
+  await userEvent.click(document.body);
+  expect(dialog()).not.toBeNull();
 });
 
 it("links to the real site", () => {

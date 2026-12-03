@@ -10,7 +10,7 @@ import "./theme.css";
 /** The Virtual Pag-IBIG app: its header, footer and the disclaimer every visitor sees. */
 export function DemoLayout() {
   return (
-    <div className="vp flex min-h-dvh flex-col bg-ground font-sans text-body text-ink">
+    <div className="vp isolate flex min-h-dvh flex-col bg-ground font-sans text-body text-ink">
       <Header homeHref={demoPaths.home} links={headerLinks} loginHref={loginHref} />
       <main className="flex-1">
         <Outlet />

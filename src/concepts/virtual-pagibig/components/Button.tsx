@@ -1,3 +1,4 @@
+import { Button as BaseButton } from "@base-ui/react/button";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { cn } from "../lib/cn.ts";
 import { Anchor } from "./Anchor.tsx";
@@ -26,9 +27,12 @@ export function Button({ variant = "primary", fullWidth, className, ...element }
   );
 }
 
-/** A link when given `href`, otherwise a button that defaults to type="button". */
+/**
+ * A link when given `href` (Base UI keeps links out of its Button), otherwise Base UI's Button,
+ * defaulting to type="button".
+ */
 function ButtonElement(props: ElementProps) {
   if (props.href !== undefined) return <Anchor {...props} />;
   const { type = "button", ...button } = props;
-  return <button {...button} type={type} />;
+  return <BaseButton {...button} type={type} />;
 }

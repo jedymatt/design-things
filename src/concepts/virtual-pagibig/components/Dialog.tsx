@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useId, useRef } from "react";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import type { ReactNode } from "react";
 
 type DialogProps = {
   open: boolean;
@@ -8,35 +9,30 @@ type DialogProps = {
   actions: ReactNode;
 };
 
-/** A modal on the native <dialog>: focus stays inside it and Escape closes it. */
+/**
+ * A modal on Base UI's Dialog: focus stays inside, Escape closes it, the page doesn't scroll.
+ * A click outside doesn't close it, so it's read before it goes. The portal carries the theme,
+ * since it renders outside the page's `.vp` root.
+ */
 export function Dialog({ open, onClose, title, children, actions }: DialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
-  const bodyId = useId();
-
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    // Guarded: showModal() on an already-open dialog throws (StrictMode mounts twice).
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
-
   return (
-    <dialog
-      ref={ref}
-      aria-labelledby={titleId}
-      aria-describedby={bodyId}
-      onClose={onClose}
-      className="m-auto w-[min(100%_-_2rem,28rem)] rounded-panel bg-ground p-6 text-ink backdrop:bg-ink/50"
+    <BaseDialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      disablePointerDismissal
     >
-      <h2 id={titleId} className="text-subhead">
-        {title}
-      </h2>
-      <div id={bodyId} className="mt-3">
-        {children}
-      </div>
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">{actions}</div>
-    </dialog>
+      <BaseDialog.Portal className="vp font-sans text-body text-ink">
+        <BaseDialog.Backdrop className="fixed inset-0 bg-ink/50" />
+        <BaseDialog.Popup className="fixed top-1/2 left-1/2 w-[min(100%-2rem,28rem)] -translate-1/2 rounded-panel bg-ground p-6">
+          <BaseDialog.Title className="text-subhead">{title}</BaseDialog.Title>
+          <BaseDialog.Description render={<div />} className="mt-3">
+            {children}
+          </BaseDialog.Description>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">{actions}</div>
+        </BaseDialog.Popup>
+      </BaseDialog.Portal>
+    </BaseDialog.Root>
   );
 }

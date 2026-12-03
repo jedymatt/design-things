@@ -12,7 +12,9 @@ function renderAt(path: string) {
   );
 }
 
-const pagibigHeaderLink = () => screen.queryByRole("link", { name: "Pag-IBIG Fund website" });
+// The demo opens its disclaimer as a modal, which hides the page from the accessibility tree.
+const pagibigHeaderLink = () =>
+  screen.queryByRole("link", { name: "Pag-IBIG Fund website", hidden: true });
 
 beforeEach(() => sessionStorage.clear());
 
@@ -28,7 +30,7 @@ it("shows every colour token on the design system docs page", () => {
 it("keeps the docs pages out of the Pag-IBIG app chrome", () => {
   renderAt("/virtual-pagibig/typography");
   expect(pagibigHeaderLink()).toBeNull();
-  expect(document.querySelector("dialog")).toBeNull();
+  expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 it("shows the five type sizes on the typography docs page", () => {
@@ -98,11 +100,14 @@ it("keeps components off the design system page", () => {
 it("runs the demo inside the Pag-IBIG chrome, with the disclaimer", () => {
   renderAt("/virtual-pagibig/demo");
   expect(
-    screen.getByRole("heading", { name: "Pay, apply and check your Pag-IBIG records online" }),
+    screen.getByRole("heading", {
+      name: "Pay, apply and check your Pag-IBIG records online",
+      hidden: true,
+    }),
   ).toBeTruthy();
   expect(pagibigHeaderLink()).toBeTruthy();
-  expect(document.querySelector("dialog")?.open).toBe(true);
-  expect(screen.queryByRole("navigation", { name: "Concept pages" })).toBeNull();
+  expect(screen.getByRole("dialog")).toBeTruthy();
+  expect(screen.queryByRole("navigation", { name: "Concept pages", hidden: true })).toBeNull();
 });
 
 it("sends /virtual-pagibig to the demo", () => {
