@@ -47,6 +47,11 @@
   outline-color: var(--on-action);
 }
 
+/* A title focused after a page change isn't something to act on, so it gets no ring. */
+.vp [tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vp *,
   .vp *::before,

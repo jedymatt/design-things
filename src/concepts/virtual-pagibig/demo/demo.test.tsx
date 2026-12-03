@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { beforeEach, expect, it } from "vite-plus/test";
+import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { AppRoutes } from "../../../App.tsx";
 import { DISCLAIMER_STORAGE_KEY } from "../components/Disclaimer.tsx";
 import { demoPaths } from "./paths.ts";
@@ -23,6 +23,7 @@ beforeEach(() => {
   sessionStorage.clear();
   sessionStorage.setItem(DISCLAIMER_STORAGE_KEY, "1");
 });
+afterEach(() => vi.restoreAllMocks());
 
 it("lists the six services on the home, in the original order", () => {
   renderDemo(demoPaths.home);
@@ -90,4 +91,18 @@ it("links FAQs and Contact us in the header to the not-in-demo page", () => {
     demoPaths.notInDemo,
   );
   expect(hrefOf(within(header).getByRole("link", { name: "Log in" }))).toBe(demoPaths.logIn);
+});
+
+it("moves focus to the new page's title and scrolls to the top after a page change", async () => {
+  const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  renderDemo(demoPaths.home);
+  await userEvent.click(screen.getByRole("link", { name: "Pay online" }));
+  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
+  expect(document.activeElement?.textContent).toBe("Pay online");
+  expect(scrollTo).toHaveBeenCalledWith(0, 0);
+});
+
+it("leaves focus alone on the first page load", () => {
+  renderDemo(demoPaths.home);
+  expect(document.activeElement).not.toBe(screen.getByRole("heading", { level: 1 }));
 });
