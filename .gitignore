@@ -25,3 +25,12 @@ dist-ssr
 
 # Claude memory
 .remember
+
+# Brainstorm mockups
+.superpowers/
+
+# Real Pag-IBIG logo: local only
+src/concepts/virtual-pagibig/assets/logo.*
+
+# The real site's hero photo: local only
+src/concepts/virtual-pagibig/assets/hero.*
