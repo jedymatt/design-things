@@ -1,20 +1,26 @@
 import { ChevronDown } from "lucide-react";
-import { BackToServices } from "./BackToServices.tsx";
-import { DemoSplit } from "./DemoSplit.tsx";
 import { type Faq, faqs } from "./faqs.ts";
 
-/** The real FAQs page, folded: one row per question, closed until opened. */
+/**
+ * The real FAQs page, folded: a navy title band like the original's, then one row per question,
+ * closed until opened. An information page, so not the guest split with its photo.
+ */
 export function Faqs() {
   return (
-    <DemoSplit>
-      <BackToServices />
-      <h1 className="mt-6 text-title">Frequently asked questions</h1>
-      <div className="mt-6 border-t border-line">
-        {faqs.map((faq) => (
-          <FaqRow key={faq.question} faq={faq} />
-        ))}
+    <>
+      <div data-tone="inverse" className="bg-action text-on-action">
+        <div className="wrap py-8 sm:py-10">
+          <h1 className="text-title">Frequently asked questions</h1>
+        </div>
       </div>
-    </DemoSplit>
+      <div className="wrap py-8 sm:py-12">
+        <div className="max-w-[45rem] border-t border-line">
+          {faqs.map((faq) => (
+            <FaqRow key={faq.question} faq={faq} />
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
 

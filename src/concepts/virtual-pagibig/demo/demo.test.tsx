@@ -136,18 +136,22 @@ it("opens an answer when its question is clicked", async () => {
   expect(first.open).toBe(true);
 });
 
-it("leaves the contacts to the footer on the FAQs page, beside the usual photo", () => {
+it("leaves the contacts to the footer on the FAQs page", () => {
   renderDemo(demoPaths.faqs);
   expect(within(main()).queryByRole("link", { name: "(02) 8724-4244" })).toBeNull();
   expect(within(main()).queryByRole("link", { name: "contactus@pagibigfund.gov.ph" })).toBeNull();
-  const panel = main().querySelector("div[aria-hidden='true']");
-  expect(panel?.querySelector("img")?.getAttribute("src")).toContain("stock-hero");
 });
 
-it("keeps the unofficial label and the way back on the FAQs page", () => {
+it("lays out FAQs as an information page: a navy title band, no guest photo", () => {
+  renderDemo(demoPaths.faqs);
+  const title = screen.getByRole("heading", { level: 1 });
+  expect(title.closest("[data-tone='inverse']")).not.toBeNull();
+  expect(main().querySelector("img")).toBeNull();
+});
+
+it("keeps the unofficial label on the FAQs page", () => {
   renderDemo(demoPaths.faqs);
   expect(screen.getByText("Unofficial concept")).toBeTruthy();
-  expect(hrefOf(screen.getByRole("link", { name: "All services" }))).toBe(demoPaths.home);
 });
 
 it("moves focus to the new page's title and scrolls to the top after a page change", async () => {

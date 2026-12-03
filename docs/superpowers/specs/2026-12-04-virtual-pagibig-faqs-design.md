@@ -28,16 +28,22 @@ The demo should follow the real Virtual Pag-IBIG page by page. FAQs has a real p
 
 ## Approaches
 
-1. **The demo's usual split** (picked): questions left, the stock photo right from 64rem, like every
-   other demo page. A contact panel in place of the photo, as on the real page, was built and then
-   dropped by the user: the footer's "Need help?" already shows the same hotline and email.
-2. One long column of all 10 answers, as the original: rejected; a 5,000px wall of text works
+1. **An information page with a navy title band** (picked by the user from mockups): a full-width
+   navy band with the title, as on the real FAQs page, then one column (about 45rem) of rows. No
+   photo and no "All services": FAQs is not part of the guest template.
+2. A plain content page like Create account (back link, dark title on white): shown as a mockup,
+   not picked.
+3. The guest split (questions left, photo right): built first, then rejected by the user; FAQs is
+   not a guest page. A contact panel in place of the photo was also dropped: the footer's
+   "Need help?" already shows the same hotline and email.
+4. One long column of all 10 answers, as the original: rejected; a 5,000px wall of text works
    against "simpler than the original".
 
 ## Design
 
 - Route `/virtual-pagibig/demo/faqs` (`demoPaths.faqs`), its own address so Back works.
-- "← All services", then the h1 "Frequently asked questions".
+- A full-width navy band (`bg-action`, `data-tone="inverse"`) holding the h1 "Frequently asked
+  questions"; below it, the rows in one column up to 45rem wide.
 - The 10 questions as native `<details>`/`<summary>` rows, all closed by default; questions in
   the original order, sentence case. Answers rewritten shorter in plain words; the three
   "create an account" answers (Loyalty Card Plus, online, OFWs) as short step lists.
