@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, expect, it } from "vite-plus/test";
 import { AppRoutes } from "../../App.tsx";
@@ -49,6 +49,16 @@ it("links the docs pages and the demo from the docs nav", () => {
     "/virtual-pagibig/components",
     "/virtual-pagibig/demo",
   ]);
+});
+
+it("opens the demo from the docs nav in a new tab, and says so", () => {
+  renderAt("/virtual-pagibig/typography");
+  const nav = screen.getByRole("navigation", { name: "Concept pages" });
+  const demo = within(nav).getByRole("link", { name: /^Demo/ });
+  expect(demo.getAttribute("target")).toBe("_blank");
+  expect(demo.textContent).toContain("opens in a new tab");
+  const typography = within(nav).getByRole("link", { name: "Typography" });
+  expect(typography.getAttribute("target")).toBeNull();
 });
 
 it("shows the components on their own docs page", () => {
