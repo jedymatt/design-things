@@ -25,3 +25,6 @@ dist-ssr
 
 # Claude memory
 .remember
+
+# Brainstorm mockups
+.superpowers/
