@@ -1,6 +1,7 @@
 import { type InputHTMLAttributes, useId } from "react";
 import { cx } from "../lib/cx.ts";
-import { FieldFrame, controlClass, describedBy } from "./FieldFrame.tsx";
+import { controlClass, describedBy } from "../lib/field.ts";
+import { FieldFrame } from "./FieldFrame.tsx";
 
 type TextFieldProps = {
   label: string;
