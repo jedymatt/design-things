@@ -9,9 +9,23 @@ export function DocsLayout() {
     <div className="vp isolate flex min-h-dvh flex-col bg-ground font-sans text-body text-ink">
       <header className="border-b border-line">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 pt-3 lg:pt-0">
-          <Link to="/" className="font-semibold">
-            Virtual Pag-IBIG redesign
-          </Link>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-x-2">
+              <li>
+                <Link to="/" className="text-ink-muted hover:text-ink">
+                  Design Things
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-line-strong">
+                //
+              </li>
+              <li>
+                <Link to="/virtual-pagibig/design-system" className="font-semibold">
+                  Virtual Pag-IBIG Redesign
+                </Link>
+              </li>
+            </ol>
+          </nav>
           <DocsNav />
         </div>
       </header>

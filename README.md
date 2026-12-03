@@ -26,7 +26,7 @@ Every concept here is unofficial: a hobby redesign, not affiliated with the orga
 
 ### Virtual Pag-IBIG
 
-A redesign of the public pages of [Virtual Pag-IBIG](https://www.pagibigfundservices.com/virtualpagibig/): a smaller UI and a simpler path to each task.
+A redesign of the public pages of [Virtual Pag-IBIG](https://www.pagibigfundservices.com/virtualpagibig/): a smaller UI and a simpler path to each task. Its home is the design system: the front page and `/virtual-pagibig` both lead there.
 
 - `/virtual-pagibig/demo`: the redesigned site itself, one responsive app with its own header and footer. It has the pages from the reference screenshots: the home, five service menus, update records, log in, create account, and a "not in this demo" page for everything past them. Its forms send nothing.
 - `/virtual-pagibig/design-system`: colours (with contrast ratios), spacing and radius
