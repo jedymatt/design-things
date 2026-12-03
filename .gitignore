@@ -34,3 +34,6 @@ src/concepts/virtual-pagibig/assets/logo.*
 
 # The real site's hero photo: local only
 src/concepts/virtual-pagibig/assets/hero.*
+
+# Vercel CLI project link
+.vercel
