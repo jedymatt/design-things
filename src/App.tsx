@@ -1,9 +1,12 @@
 import { Navigate, Route, Routes } from "react-router";
 import { DemoLayout } from "./concepts/virtual-pagibig/DemoLayout.tsx";
 import { DocsLayout } from "./concepts/virtual-pagibig/DocsLayout.tsx";
+import { CreateAccount } from "./concepts/virtual-pagibig/demo/CreateAccount.tsx";
 import { DemoHome } from "./concepts/virtual-pagibig/demo/Home.tsx";
+import { LogIn } from "./concepts/virtual-pagibig/demo/LogIn.tsx";
 import { NotInDemo } from "./concepts/virtual-pagibig/demo/NotInDemo.tsx";
 import { ServiceMenu } from "./concepts/virtual-pagibig/demo/ServiceMenu.tsx";
+import { UpdateRecords } from "./concepts/virtual-pagibig/demo/UpdateRecords.tsx";
 import { Components } from "./concepts/virtual-pagibig/docs/Components.tsx";
 import { DesignSystem } from "./concepts/virtual-pagibig/docs/DesignSystem.tsx";
 import { Typography } from "./concepts/virtual-pagibig/docs/Typography.tsx";
@@ -17,6 +20,9 @@ export function AppRoutes() {
         <Route index element={<Navigate to="demo" replace />} />
         <Route path="demo" element={<DemoLayout />}>
           <Route index element={<DemoHome />} />
+          <Route path="log-in" element={<LogIn />} />
+          <Route path="create-account" element={<CreateAccount />} />
+          <Route path="update-records" element={<UpdateRecords />} />
           <Route path="not-in-demo" element={<NotInDemo />} />
           <Route path=":service" element={<ServiceMenu />} />
         </Route>
