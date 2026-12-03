@@ -123,3 +123,14 @@ it("credits the photographer and Pexels in the footer", () => {
     "https://www.pexels.com/photo/professional-woman-smiling-in-blue-business-suit-29995644/",
   );
 });
+
+it.each(["/virtual-pagibig/demo/pay-online/housing-loan", "/virtual-pagibig/nope"])(
+  "shows the not-in-demo page, not a blank page, for %s",
+  (path) => {
+    renderDemo(path);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "This part isn’t in the demo",
+    );
+    expect(screen.getByText("Unofficial concept")).toBeTruthy();
+  },
+);

@@ -7,6 +7,7 @@ import { LogIn } from "./concepts/virtual-pagibig/demo/LogIn.tsx";
 import { NotInDemo } from "./concepts/virtual-pagibig/demo/NotInDemo.tsx";
 import { ServiceMenu } from "./concepts/virtual-pagibig/demo/ServiceMenu.tsx";
 import { UpdateRecords } from "./concepts/virtual-pagibig/demo/UpdateRecords.tsx";
+import { demoPaths } from "./concepts/virtual-pagibig/demo/paths.ts";
 import { Components } from "./concepts/virtual-pagibig/docs/Components.tsx";
 import { DesignSystem } from "./concepts/virtual-pagibig/docs/DesignSystem.tsx";
 import { Typography } from "./concepts/virtual-pagibig/docs/Typography.tsx";
@@ -25,12 +26,14 @@ export function AppRoutes() {
           <Route path="update-records" element={<UpdateRecords />} />
           <Route path="not-in-demo" element={<NotInDemo />} />
           <Route path=":service" element={<ServiceMenu />} />
+          <Route path="*" element={<NotInDemo />} />
         </Route>
         <Route element={<DocsLayout />}>
           <Route path="design-system" element={<DesignSystem />} />
           <Route path="typography" element={<Typography />} />
           <Route path="components" element={<Components />} />
         </Route>
+        <Route path="*" element={<Navigate to={demoPaths.notInDemo} replace />} />
       </Route>
     </Routes>
   );

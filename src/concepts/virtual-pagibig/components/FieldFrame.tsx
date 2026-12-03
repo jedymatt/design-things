@@ -12,7 +12,9 @@ type FieldFrameProps = {
 /**
  * Base UI's Field around one control: visible label above, hint and error under it.
  * Field ties the label to the control and lists the hint, then the error, in its
- * aria-describedby, and marks it invalid while there is an error.
+ * aria-describedby, and marks it invalid while there is an error. Without an `error`, the
+ * browser's own check still speaks: a made-up "juan" in an email field says what's wrong
+ * instead of only turning red.
  */
 export function FieldFrame({ label, hint, error, children }: FieldFrameProps) {
   return (
@@ -24,15 +26,26 @@ export function FieldFrame({ label, hint, error, children }: FieldFrameProps) {
           {hint}
         </Field.Description>
       )}
-      {error && (
-        <Field.Error
-          match
-          className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-2 text-label break-words text-danger"
-        >
-          <CircleAlert aria-hidden className="mt-0.5 size-4" strokeWidth={2} />
-          <span>{error}</span>
-        </Field.Error>
+      {error ? (
+        <ErrorLine match>{error}</ErrorLine>
+      ) : (
+        <ErrorLine>
+          <Field.Validity>{(field) => field.error || "Check this entry."}</Field.Validity>
+        </ErrorLine>
       )}
     </Field.Root>
+  );
+}
+
+/** The error under a control: shown while the field is invalid, or always with `match`. */
+function ErrorLine({ match, children }: { match?: boolean; children: ReactNode }) {
+  return (
+    <Field.Error
+      match={match}
+      className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-2 text-label break-words text-danger"
+    >
+      <CircleAlert aria-hidden className="mt-0.5 size-4" strokeWidth={2} />
+      <span>{children}</span>
+    </Field.Error>
   );
 }

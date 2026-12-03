@@ -25,7 +25,7 @@ export function Dialog({ open, onClose, title, children, actions }: DialogProps)
     >
       <BaseDialog.Portal className="vp font-sans text-body text-ink">
         <BaseDialog.Backdrop className="fixed inset-0 bg-ink/50" />
-        <BaseDialog.Popup className="fixed top-1/2 left-1/2 w-[min(100%-2rem,28rem)] -translate-1/2 rounded-panel bg-ground p-6">
+        <BaseDialog.Popup className="fixed top-1/2 left-1/2 w-[min(100%-2rem,28rem)] -translate-1/2 overflow-y-auto rounded-panel bg-ground p-6 max-h-[calc(100dvh-2rem)]">
           <BaseDialog.Title className="text-subhead">{title}</BaseDialog.Title>
           <BaseDialog.Description render={<div />} className="mt-3">
             {children}

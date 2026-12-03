@@ -96,3 +96,21 @@ it("offers three ways to create an account", () => {
   }
   expect(hrefOf(within(main()).getByRole("link", { name: "Log in" }))).toBe(demoPaths.logIn);
 });
+
+it("says nothing was sent even for a made-up email like juan", async () => {
+  renderDemo(demoPaths.logIn);
+  await userEvent.type(screen.getByLabelText("Email address"), "juan{Enter}");
+  expect(screen.getByRole("status").textContent).toContain("nothing was sent");
+});
+
+it("says why a made-up email is flagged instead of only turning it red", async () => {
+  renderDemo(demoPaths.logIn);
+  const email = screen.getByLabelText("Email address");
+  await userEvent.type(email, "juan{Enter}");
+  expect(email.getAttribute("aria-invalid")).toBe("true");
+  const description = (email.getAttribute("aria-describedby") ?? "")
+    .split(" ")
+    .map((id) => document.getElementById(id)?.textContent ?? "")
+    .join(" ");
+  expect(description.trim()).not.toBe("");
+});

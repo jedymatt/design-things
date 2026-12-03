@@ -69,3 +69,10 @@ it("links to the real site", () => {
     screen.getByRole("link", { name: "Go to the real Virtual Pag-IBIG" }).getAttribute("href"),
   ).toBe("https://www.pagibigfundservices.com/virtualpagibig/");
 });
+
+it("scrolls inside itself when the screen is too short to show it whole", () => {
+  render(<Disclaimer />);
+  const popup = screen.getByRole("dialog");
+  expect(popup.className).toContain("max-h-[calc(100dvh-2rem)]");
+  expect(popup.className).toContain("overflow-y-auto");
+});
