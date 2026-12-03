@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Button } from "./Button.tsx";
 import { Dialog } from "./Dialog.tsx";
+import { Link } from "./Link.tsx";
 
 export const DISCLAIMER_STORAGE_KEY = "vp-disclaimer-ack";
 
@@ -39,16 +41,8 @@ export function Disclaimer() {
       title="This is not the official Virtual Pag-IBIG"
       actions={
         <>
-          <button
-            type="button"
-            onClick={acknowledge}
-            className="inline-flex h-12 items-center justify-center rounded-control bg-action px-6 font-medium text-on-action hover:bg-action-hover"
-          >
-            I understand
-          </button>
-          <a href={REAL_SITE} className="font-medium text-action underline underline-offset-3">
-            Go to the real Virtual Pag-IBIG
-          </a>
+          <Button onClick={acknowledge}>I understand</Button>
+          <Link href={REAL_SITE}>Go to the real Virtual Pag-IBIG</Link>
         </>
       }
     >
