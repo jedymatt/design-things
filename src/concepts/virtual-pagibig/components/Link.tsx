@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes } from "react";
-import { cx } from "../lib/cx.ts";
+import { cn } from "../lib/cn.ts";
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { tone?: "default" | "inverse" };
 
@@ -8,7 +8,7 @@ export function Link({ tone = "default", className, ...anchor }: LinkProps) {
   return (
     <a
       {...anchor}
-      className={cx(
+      className={cn(
         "font-medium underline underline-offset-3",
         tone === "inverse" ? "text-on-action" : "text-action",
         className,

@@ -1,23 +1,19 @@
-import { useEffect, useRef, useState } from "react";
-import { cx } from "../../lib/cx.ts";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
-const sizes = [
-  { name: "title", className: "text-title", use: "One per page (h1)" },
-  { name: "heading", className: "text-heading", use: "Sections (h2)" },
-  { name: "subhead", className: "text-subhead", use: "Groups and card titles (h3)" },
-  { name: "body", className: "text-body", use: "All reading text, inputs, buttons" },
-  { name: "label", className: "text-label", use: "Field labels, hints, meta" },
-];
+const SAMPLE = "Pay, apply and check your records";
 
-/** Shows the size, line height and weight the specimen actually renders at this width. */
-function Specimen({ name, className, use }: (typeof sizes)[number]) {
-  const ref = useRef<HTMLParagraphElement>(null);
+type SpecimenProps = { name: string; use: string; children: ReactNode };
+
+/** Shows the size, line height and weight its sample actually renders at this width. */
+function Specimen({ name, use, children }: SpecimenProps) {
+  const ref = useRef<HTMLDivElement>(null);
   const [metrics, setMetrics] = useState("");
 
   useEffect(() => {
     const measure = () => {
-      if (!ref.current) return;
-      const s = getComputedStyle(ref.current);
+      const sample = ref.current?.firstElementChild;
+      if (!sample) return;
+      const s = getComputedStyle(sample);
       setMetrics(`${parseFloat(s.fontSize)}/${parseFloat(s.lineHeight)} · ${s.fontWeight}`);
     };
     measure();
@@ -32,9 +28,9 @@ function Specimen({ name, className, use }: (typeof sizes)[number]) {
         <div className="tabular-nums">{metrics}</div>
         <div>{use}</div>
       </div>
-      <p ref={ref} className={cx(className, "min-w-0 break-words")}>
-        Pay, apply and check your records
-      </p>
+      <div ref={ref} className="min-w-0 break-words">
+        {children}
+      </div>
     </li>
   );
 }
@@ -50,9 +46,21 @@ export function TypeSection() {
         renders.
       </p>
       <ul className="mt-6 border-t border-line">
-        {sizes.map((size) => (
-          <Specimen key={size.name} {...size} />
-        ))}
+        <Specimen name="title" use="One per page (h1)">
+          <p className="text-title">{SAMPLE}</p>
+        </Specimen>
+        <Specimen name="heading" use="Sections (h2)">
+          <p className="text-heading">{SAMPLE}</p>
+        </Specimen>
+        <Specimen name="subhead" use="Groups and card titles (h3)">
+          <p className="text-subhead">{SAMPLE}</p>
+        </Specimen>
+        <Specimen name="body" use="All reading text, inputs, buttons">
+          <p className="text-body">{SAMPLE}</p>
+        </Specimen>
+        <Specimen name="label" use="Field labels, hints, meta">
+          <p className="text-label">{SAMPLE}</p>
+        </Specimen>
       </ul>
     </section>
   );
