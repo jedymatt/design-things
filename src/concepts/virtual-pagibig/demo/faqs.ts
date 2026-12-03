@@ -32,7 +32,7 @@ export const faqs: Faq[] = [
         "Apply for a calamity loan, if your area is under a state of calamity",
         "Start a housing loan application",
         "Apply for a home equity appreciation loan",
-        "Check the status of a loan application",
+        "View the status of your loan",
         "Top up your regular savings",
         "Save in MP2",
         "Pay your housing, multi-purpose, calamity or home equity loan",
@@ -81,7 +81,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "How do I create an account with my Loyalty Card Plus?",
-    answer: "This is the quickest way.",
+    answer: "This is the most convenient way.",
     list: {
       ordered: true,
       items: [

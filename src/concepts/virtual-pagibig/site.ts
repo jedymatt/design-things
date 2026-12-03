@@ -22,7 +22,8 @@ export const contact = {
   email: "contactus@pagibigfund.gov.ph",
 };
 
-export const footerGroups: LinkGroup[] = [];
+// The header hides its links below 64rem, so the footer carries them on every width.
+export const footerGroups: LinkGroup[] = [{ title: "More", links: headerLinks }];
 
 // The panel's photo is free under the Pexels licence; credit is optional but given.
 export const heroPhotoCredit = {

@@ -13,8 +13,9 @@ function renderAt(path: string) {
 }
 
 // The demo opens its disclaimer as a modal, which hides the page from the accessibility tree.
+// The demo chrome carries this link in the header and again in the footer.
 const pagibigHeaderLink = () =>
-  screen.queryByRole("link", { name: "Pag-IBIG Fund website", hidden: true });
+  screen.queryAllByRole("link", { name: "Pag-IBIG Fund website", hidden: true })[0] ?? null;
 
 beforeEach(() => sessionStorage.clear());
 

@@ -103,6 +103,22 @@ it("still links Contact us in the header to the not-in-demo page", () => {
   expect(hrefOf(within(header).getByRole("link", { name: "Log in" }))).toBe(demoPaths.logIn);
 });
 
+it("links FAQs in the footer too, since the header hides its links on phones", () => {
+  renderDemo(demoPaths.home);
+  const footer = screen.getByRole("contentinfo");
+  expect(hrefOf(within(footer).getByRole("link", { name: "FAQs" }))).toBe(demoPaths.faqs);
+});
+
+it("keeps the original's meaning in the reworded answers", () => {
+  const answer = (question: string) => faqs.find((faq) => faq.question === question)!;
+  expect(answer("How do I create an account with my Loyalty Card Plus?").answer).toBe(
+    "This is the most convenient way.",
+  );
+  expect(answer("What can I do on Virtual Pag-IBIG?").list?.items).toContain(
+    "View the status of your loan",
+  );
+});
+
 it("lists the ten questions in the original order, all closed", () => {
   renderDemo(demoPaths.faqs);
   const rows = main().querySelectorAll("details");
