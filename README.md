@@ -37,7 +37,7 @@ The demo opens a disclaimer saying it is not a government site, and its header k
 
 The real Pag-IBIG logo is not in the repo. To see it locally, put it in `src/concepts/virtual-pagibig/assets/` as `logo.svg`, `logo.png` or `logo.webp` (git-ignored). Without it the header shows a plain square and the name.
 
-The picture beside the content is a free stock photo, not the real site's: [Tran Nhu Tuan on Pexels](https://www.pexels.com/photo/professional-woman-smiling-in-blue-business-suit-29995644/), used under the [Pexels licence](https://www.pexels.com/license/). It was cut out of its background with macOS subject lifting and mirrored, then saved as `stock-hero.jpg` with its outline in `stock-hero-mask.png`. The blue wall behind her is drawn by the page, so a taller page shows more wall instead of a bigger photo. The demo's footer credits the photographer.
+The picture beside the content is a free stock photo, not the real site's: [Tran Nhu Tuan on Pexels](https://www.pexels.com/photo/professional-woman-smiling-in-blue-business-suit-29995644/), used under the [Pexels licence](https://www.pexels.com/license/). She was cut out of the original background with macOS subject lifting, mirrored, and placed on a new blue wall in `stock-hero.jpg`. The image is taller than the panel ever gets, and the panel shows it with `object-cover object-bottom`, so a taller page shows more wall instead of a bigger picture. The demo's footer credits the photographer.
 
 The components are built on [Base UI](https://base-ui.com) and styled with Tailwind CSS; classes are merged with [`cn`](https://github.com/shadcn-ui/cn).
 
