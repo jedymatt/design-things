@@ -58,8 +58,8 @@ Routes under `/virtual-pagibig/demo`, each its own address so the browser's Back
 - **Create account**: the three ways (Loyalty Card Plus, online, OFWs) as three cards,
   without the agency's photos.
 - **Not in this demo**: says the step isn't part of the demo and links to the real Virtual
-  Pag-IBIG. (FAQs and Contact us in the header opened it too until
-  `2026-12-04-virtual-pagibig-faqs-contact-design.md` gave them their own destinations.)
+  Pag-IBIG. Contact us in the header opens it too. (So did FAQs, until
+  `2026-12-04-virtual-pagibig-faqs-design.md` gave it a page.)
 
 Layout: from 64rem a two-column split, content left (about 26rem) and a picture panel right.
 The panel shows a hero photo only if one is dropped in `assets/` locally (git-ignored, like
