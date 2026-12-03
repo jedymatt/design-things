@@ -1,5 +1,6 @@
 import "@fontsource-variable/hanken-grotesk";
 import { Outlet } from "react-router";
+import { Disclaimer } from "./components/Disclaimer.tsx";
 import "./theme.css";
 
 export function ConceptLayout() {
@@ -8,6 +9,7 @@ export function ConceptLayout() {
       <main>
         <Outlet />
       </main>
+      <Disclaimer />
     </div>
   );
 }
