@@ -1,0 +1,56 @@
+/* Virtual Pag-IBIG concept: direction A, "Civic navy". The only source of token values. */
+.vp {
+  --ink: #14213d;
+  --ink-muted: #4b5567;
+  --action: #1f3f7f;
+  --action-hover: #183265;
+  --on-action: #ffffff;
+  --tint: #eaf0f9;
+  --surface: #f4f6f9;
+  --ground: #ffffff;
+  --line: #e3e7ee;
+  --line-strong: #7a8598;
+  --danger: #b42318;
+  --danger-tint: #fdecea;
+  --success: #1f7a4d;
+  --success-tint: #e8f5ee;
+  --warning: #8a5a00;
+  --warning-tint: #fff4db;
+
+  --font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
+
+  --t-title: 1.875rem;
+  --t-title-lh: 2.25rem;
+  --t-heading: 1.5rem;
+  --t-heading-lh: 1.875rem;
+  --t-subhead: 1.25rem;
+  --t-subhead-lh: 1.75rem;
+  --t-body: 1rem;
+  --t-body-lh: 1.5rem;
+  --t-label: 0.875rem;
+  --t-label-lh: 1.25rem;
+
+  @media (width >= 64rem) {
+    --t-title: 2.5rem;
+    --t-title-lh: 3rem;
+    --t-heading: 1.75rem;
+    --t-heading-lh: 2.25rem;
+  }
+}
+
+.vp :focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+.vp [data-tone="inverse"] :focus-visible {
+  outline-color: var(--on-action);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp *,
+  .vp *::before,
+  .vp *::after {
+    transition: none !important;
+  }
+}
