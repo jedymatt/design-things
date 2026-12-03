@@ -61,6 +61,27 @@ it("opens the demo from the docs nav in a new tab, and says so", () => {
   expect(typography.getAttribute("target")).toBeNull();
 });
 
+// A scroll container clips the links' focus ring; the nav wraps instead.
+it("lets the docs nav wrap rather than scroll", () => {
+  renderAt("/virtual-pagibig/typography");
+  const nav = screen.getByRole("navigation", { name: "Concept pages" });
+  const list = within(nav).getByRole("list");
+  expect(list.className).toContain("flex-wrap");
+  expect(list.className).not.toContain("overflow");
+});
+
+it("shows hover, pressed, focus and disabled states statically on the components page", () => {
+  renderAt("/virtual-pagibig/components");
+  const buttons = screen.getByRole("region", { name: "Buttons" });
+  for (const state of ["Default", "Hover", "Pressed", "Focus", "Disabled"]) {
+    expect(within(buttons).getAllByText(state).length).toBeGreaterThan(0);
+  }
+  expect(within(screen.getByRole("region", { name: "Link" })).getByText("Focus")).toBeTruthy();
+  expect(
+    within(screen.getByRole("region", { name: "Text field" })).getByText("Focus"),
+  ).toBeTruthy();
+});
+
 it("shows the components on their own docs page", () => {
   renderAt("/virtual-pagibig/components");
   expect(screen.getByRole("heading", { level: 1, name: "Components" })).toBeTruthy();

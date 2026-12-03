@@ -40,3 +40,19 @@ it("labels the select the same way", () => {
   );
   expect(screen.getByLabelText("Change type").getAttribute("aria-invalid")).toBe("true");
 });
+
+// jsdom has no layout: the overflow at 320px is checked in the browser; this pins the fix.
+it("lets a long word in a hint or an error wrap instead of widening the page", () => {
+  render(
+    <TextField
+      label="Email address"
+      hint="juan.delacruz.santos.reyes@pagibigfundservices.com.ph"
+      error="juan.delacruz.santos.reyes@pagibigfundservices.com.ph is not valid"
+    />,
+  );
+  const input = screen.getByLabelText("Email address");
+  const [hintId, errorId] = (input.getAttribute("aria-describedby") ?? "").split(" ");
+  expect(document.getElementById(hintId)?.className).toContain("break-words");
+  expect(document.getElementById(errorId)?.className).toContain("break-words");
+  expect(document.getElementById(errorId)?.className).toContain("min-w-0");
+});

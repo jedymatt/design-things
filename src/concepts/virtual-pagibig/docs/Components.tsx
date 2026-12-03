@@ -1,5 +1,5 @@
 import { CreditCard, FileText, HandCoins, House } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { Button } from "../components/Button.tsx";
 import { DISCLAIMER_STORAGE_KEY, Disclaimer } from "../components/Disclaimer.tsx";
 import { Link } from "../components/Link.tsx";
@@ -10,11 +10,24 @@ import { TaskList, TaskRow } from "../components/TaskList.tsx";
 import { TextField } from "../components/TextField.tsx";
 
 function Example({ title, children }: { title: string; children: ReactNode }) {
+  const id = useId();
   return (
-    <section className="border-t border-line pt-6">
-      <h2 className="text-subhead">{title}</h2>
+    <section aria-labelledby={id} className="border-t border-line pt-6">
+      <h2 id={id} className="text-subhead">
+        {title}
+      </h2>
       <div className="mt-4">{children}</div>
     </section>
+  );
+}
+
+/** One state of a component, held still so it can be seen without a mouse or keyboard. */
+function State({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <figure className="grid gap-2">
+      {children}
+      <figcaption className="text-label font-normal text-ink-muted">{label}</figcaption>
+    </figure>
   );
 }
 
@@ -51,13 +64,51 @@ export function Components() {
 
       <div className="mt-8 space-y-10">
         <Example title="Buttons">
-          <div className="flex flex-wrap gap-3">
-            <Button>Create account</Button>
-            <Button variant="secondary">Log in</Button>
-            <Button disabled>Create account</Button>
-            <Button variant="secondary" disabled>
-              Log in
-            </Button>
+          <div className="space-y-6">
+            <div className="flex flex-wrap gap-x-4 gap-y-6">
+              <State label="Default">
+                <Button>Create account</Button>
+              </State>
+              <State label="Hover">
+                <Button className="bg-action-hover">Create account</Button>
+              </State>
+              <State label="Pressed">
+                <Button className="translate-y-px bg-action-hover">Create account</Button>
+              </State>
+              <State label="Focus">
+                <Button className="outline-3 outline-offset-2 outline-action">
+                  Create account
+                </Button>
+              </State>
+              <State label="Disabled">
+                <Button disabled>Create account</Button>
+              </State>
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-6">
+              <State label="Default">
+                <Button variant="secondary">Log in</Button>
+              </State>
+              <State label="Hover">
+                <Button variant="secondary" className="bg-tint">
+                  Log in
+                </Button>
+              </State>
+              <State label="Pressed">
+                <Button variant="secondary" className="translate-y-px bg-tint">
+                  Log in
+                </Button>
+              </State>
+              <State label="Focus">
+                <Button variant="secondary" className="outline-3 outline-offset-2 outline-action">
+                  Log in
+                </Button>
+              </State>
+              <State label="Disabled">
+                <Button variant="secondary" disabled>
+                  Log in
+                </Button>
+              </State>
+            </div>
           </div>
           <p className="mt-4 text-label font-normal text-ink-muted">
             Full width when stacked on a phone
@@ -75,11 +126,24 @@ export function Components() {
             Links are always underlined, like this one:{" "}
             <Link href="#components">read how to find your MID number</Link>.
           </p>
+          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-6">
+            <State label="Default">
+              <Link href="#components">Branch locator</Link>
+            </State>
+            <State label="Focus">
+              <Link href="#components" className="outline-3 outline-offset-2 outline-action">
+                Branch locator
+              </Link>
+            </State>
+          </div>
         </Example>
 
         <Example title="Text field">
           <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
             <TextField label="Email address" type="email" autoComplete="email" />
+            <State label="Focus">
+              <TextField label="Last name" className="outline-3 outline-offset-2 outline-action" />
+            </State>
             <TextField
               label="Pag-IBIG MID No."
               hint="12 digits, on your Loyalty Card or payslip"

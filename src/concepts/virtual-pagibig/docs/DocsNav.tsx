@@ -11,7 +11,7 @@ import { demoPage, docsPages } from "./docsPages.ts";
 export function DocsNav() {
   return (
     <nav aria-label="Concept pages">
-      <ul className="flex gap-6 overflow-x-auto">
+      <ul className="flex flex-wrap gap-x-6">
         {docsPages.map((page) => (
           <li key={page.path}>
             <DocsNavLink to={page.path}>{page.label}</DocsNavLink>

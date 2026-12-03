@@ -18,14 +18,16 @@ export function FieldFrame({ id, label, hint, error, children }: FieldFrameProps
       </label>
       <div className="mt-2">{children}</div>
       {hint && (
-        <p id={`${id}-hint`} className="mt-2 text-label font-normal text-ink-muted">
+        <p id={`${id}-hint`} className="mt-2 text-label font-normal break-words text-ink-muted">
           {hint}
         </p>
       )}
       {error && (
         <p className="mt-2 flex items-start gap-2 text-label text-danger">
           <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" strokeWidth={2} />
-          <span id={`${id}-error`}>{error}</span>
+          <span id={`${id}-error`} className="min-w-0 break-words">
+            {error}
+          </span>
         </p>
       )}
     </div>

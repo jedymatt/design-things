@@ -14,7 +14,7 @@ export function Button({ variant = "primary", fullWidth, className, ...element }
       {...element}
       className={cn(
         "inline-flex h-12 items-center justify-center gap-2 rounded-control px-6 text-body font-medium transition-colors duration-150",
-        "disabled:cursor-not-allowed disabled:opacity-40",
+        "not-disabled:active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40",
         variant === "primary" && "bg-action text-on-action not-disabled:hover:bg-action-hover",
         variant === "secondary" &&
           "text-action ring-[1.5px] ring-action ring-inset not-disabled:hover:bg-tint",
