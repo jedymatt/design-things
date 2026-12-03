@@ -3,12 +3,19 @@ import { MemoryRouter } from "react-router";
 import { expect, it } from "vite-plus/test";
 import { AppRoutes } from "./App.tsx";
 
-it("lists the Virtual Pag-IBIG concept on the index", () => {
+it("lists the Virtual Pag-IBIG pages on the index", () => {
   render(
     <MemoryRouter initialEntries={["/"]}>
       <AppRoutes />
     </MemoryRouter>,
   );
-  const link = screen.getByRole("link", { name: /virtual pag-ibig/i });
-  expect(link.getAttribute("href")).toBe("/virtual-pagibig/design-system");
+  expect(screen.getByRole("heading", { name: "Virtual Pag-IBIG" })).toBeTruthy();
+  const hrefs = ["Design system", "Typography", "Example"].map((name) =>
+    screen.getByRole("link", { name }).getAttribute("href"),
+  );
+  expect(hrefs).toEqual([
+    "/virtual-pagibig/design-system",
+    "/virtual-pagibig/typography",
+    "/virtual-pagibig/example",
+  ]);
 });
