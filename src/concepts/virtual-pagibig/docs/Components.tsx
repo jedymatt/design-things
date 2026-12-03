@@ -1,20 +1,20 @@
 import { CreditCard, FileText, HandCoins, House } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { Button } from "../../components/Button.tsx";
-import { DISCLAIMER_STORAGE_KEY, Disclaimer } from "../../components/Disclaimer.tsx";
-import { Link } from "../../components/Link.tsx";
-import { Notice } from "../../components/Notice.tsx";
-import { Panel } from "../../components/Panel.tsx";
-import { Select } from "../../components/Select.tsx";
-import { TaskList, TaskRow } from "../../components/TaskList.tsx";
-import { TextField } from "../../components/TextField.tsx";
+import { Button } from "../components/Button.tsx";
+import { DISCLAIMER_STORAGE_KEY, Disclaimer } from "../components/Disclaimer.tsx";
+import { Link } from "../components/Link.tsx";
+import { Notice } from "../components/Notice.tsx";
+import { Panel } from "../components/Panel.tsx";
+import { Select } from "../components/Select.tsx";
+import { TaskList, TaskRow } from "../components/TaskList.tsx";
+import { TextField } from "../components/TextField.tsx";
 
 function Example({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="border-t border-line pt-6">
-      <h3 className="text-subhead">{title}</h3>
+    <section className="border-t border-line pt-6">
+      <h2 className="text-subhead">{title}</h2>
       <div className="mt-4">{children}</div>
-    </div>
+    </section>
   );
 }
 
@@ -40,14 +40,13 @@ function DisclaimerDemo() {
   );
 }
 
-export function ComponentsSection() {
+export function Components() {
   return (
-    <section aria-labelledby="components" className="mt-16">
-      <h2 id="components" className="text-heading">
-        Components
-      </h2>
-      <p className="mt-2 max-w-[65ch] text-ink-muted">
-        Only these. Nothing gets a variant unless a page needs it.
+    <div className="wrap py-12">
+      <h1 className="text-title">Components</h1>
+      <p className="mt-3 max-w-[65ch] text-ink-muted">
+        Everything the demo is built from, with its states. Only these: nothing gets a variant
+        unless a page needs it.
       </p>
 
       <div className="mt-8 space-y-10">
@@ -165,6 +164,6 @@ export function ComponentsSection() {
           <DisclaimerDemo />
         </Example>
       </div>
-    </section>
+    </div>
   );
 }

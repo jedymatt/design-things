@@ -1,13 +1,13 @@
 import { NavLink } from "react-router";
 import { cx } from "../lib/cx.ts";
-import { guidePages } from "./guidePages.ts";
+import { demoPage, docsPages } from "./docsPages.ts";
 
-/** Moves between the concept's pages. The current one gets a 2px navy bar. */
-export function PageNav() {
+/** Moves between the docs pages, and out to the demo. The current page gets a 2px navy bar. */
+export function DocsNav() {
   return (
-    <nav aria-label="Concept pages" className="border-b border-line">
-      <ul className="wrap flex gap-6 overflow-x-auto">
-        {guidePages.map((page) => (
+    <nav aria-label="Concept pages">
+      <ul className="flex gap-6 overflow-x-auto">
+        {[...docsPages, demoPage].map((page) => (
           <li key={page.path}>
             <NavLink
               to={page.path}

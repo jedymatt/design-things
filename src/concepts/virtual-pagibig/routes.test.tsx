@@ -1,0 +1,80 @@
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { beforeEach, expect, it } from "vite-plus/test";
+import { AppRoutes } from "../../App.tsx";
+import { colourTokens } from "./tokens.ts";
+
+function renderAt(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+}
+
+const pagibigHeaderLink = () => screen.queryByRole("link", { name: "Pag-IBIG Fund website" });
+
+beforeEach(() => sessionStorage.clear());
+
+// jsdom does not apply theme.css, so these check structure only; values are checked by eye.
+it("shows every colour token on the design system docs page", () => {
+  renderAt("/virtual-pagibig/design-system");
+  expect(colourTokens).toHaveLength(16);
+  for (const token of colourTokens) {
+    expect(screen.getByText(token.name, { selector: "code" })).toBeTruthy();
+  }
+});
+
+it("keeps the docs pages out of the Pag-IBIG app chrome", () => {
+  renderAt("/virtual-pagibig/typography");
+  expect(pagibigHeaderLink()).toBeNull();
+  expect(document.querySelector("dialog")).toBeNull();
+});
+
+it("shows the five type sizes on the typography docs page", () => {
+  renderAt("/virtual-pagibig/typography");
+  expect(screen.getByRole("heading", { level: 1, name: "Typography" })).toBeTruthy();
+  for (const name of ["title", "heading", "subhead", "body", "label"]) {
+    expect(screen.getByText(name, { selector: "code" })).toBeTruthy();
+  }
+});
+
+it("links the docs pages and the demo from the docs nav", () => {
+  renderAt("/virtual-pagibig/typography");
+  const nav = screen.getByRole("navigation", { name: "Concept pages" });
+  expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe("Typography");
+  expect([...nav.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([
+    "/virtual-pagibig/design-system",
+    "/virtual-pagibig/typography",
+    "/virtual-pagibig/components",
+    "/virtual-pagibig/demo",
+  ]);
+});
+
+it("shows the components on their own docs page", () => {
+  renderAt("/virtual-pagibig/components");
+  expect(screen.getByRole("heading", { level: 1, name: "Components" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Task list" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Show the disclaimer" })).toBeTruthy();
+  expect(pagibigHeaderLink()).toBeNull();
+});
+
+it("keeps components off the design system page", () => {
+  renderAt("/virtual-pagibig/design-system");
+  expect(screen.queryByRole("heading", { name: "Task list" })).toBeNull();
+});
+
+it("runs the demo inside the Pag-IBIG chrome, with the disclaimer", () => {
+  renderAt("/virtual-pagibig/demo");
+  expect(
+    screen.getByRole("heading", { name: "Pay, apply and check your Pag-IBIG records online" }),
+  ).toBeTruthy();
+  expect(pagibigHeaderLink()).toBeTruthy();
+  expect(document.querySelector("dialog")?.open).toBe(true);
+  expect(screen.queryByRole("navigation", { name: "Concept pages" })).toBeNull();
+});
+
+it("sends /virtual-pagibig to the demo", () => {
+  renderAt("/virtual-pagibig");
+  expect(pagibigHeaderLink()).toBeTruthy();
+});

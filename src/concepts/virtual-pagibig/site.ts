@@ -3,6 +3,8 @@
 export type NavLink = { label: string; href: string };
 export type LinkGroup = { title: string; links: NavLink[] };
 
+export const demoHome = "/virtual-pagibig/demo";
+
 // FAQs and Contact us join when those pages exist.
 export const headerLinks: NavLink[] = [
   { label: "Pag-IBIG Fund website", href: "https://www.pagibigfund.gov.ph/" },

@@ -28,11 +28,12 @@ Every concept here is unofficial: a hobby redesign, not affiliated with the orga
 
 A redesign of the public pages of [Virtual Pag-IBIG](https://www.pagibigfundservices.com/virtualpagibig/): a smaller UI and a simpler path to each task.
 
-- `/virtual-pagibig/design-system`: colours (with contrast ratios), spacing, radius and components
+- `/virtual-pagibig/demo`: the redesigned site itself, with its own header and footer
+- `/virtual-pagibig/design-system`: colours (with contrast ratios), spacing and radius
 - `/virtual-pagibig/typography`: the type scale and rules
-- `/virtual-pagibig/example`: the picked mockup, rebuilt from the real components
+- `/virtual-pagibig/components`: every component and its states
 
-Every page opens a disclaimer saying it is not a government site, and the header keeps an "Unofficial concept" label. Don't remove either.
+The demo opens a disclaimer saying it is not a government site, and its header keeps an "Unofficial concept" label. Don't remove either. The docs pages use a plain layout without the Pag-IBIG header and footer.
 
 The real Pag-IBIG logo is not in the repo. To see it locally, put it in `src/concepts/virtual-pagibig/assets/` as `logo.svg`, `logo.png` or `logo.webp` (git-ignored); without it the header shows a plain square and the name.
 

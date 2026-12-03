@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { guidePages } from "../concepts/virtual-pagibig/pages/guidePages.ts";
+import { demoPage, docsPages } from "../concepts/virtual-pagibig/docs/docsPages.ts";
 
 export function ConceptsIndex() {
   return (
@@ -9,7 +9,7 @@ export function ConceptsIndex() {
       <section className="mt-8">
         <h2 className="text-heading">Virtual Pag-IBIG</h2>
         <ul className="mt-3 space-y-2">
-          {guidePages.map((page) => (
+          {[demoPage, ...docsPages].map((page) => (
             <li key={page.path}>
               <Link className="underline underline-offset-3" to={page.path}>
                 {page.label}

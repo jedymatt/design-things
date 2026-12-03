@@ -99,7 +99,11 @@ and each concept sets those variables on its own root element.
   pages).
 - Routing with React Router in declarative mode:
   - `/`: a plain index of concepts (one link for now).
-  - `/virtual-pagibig/design-system`: the style guide page.
+  - `/virtual-pagibig/demo`: the redesigned site itself, in the Pag-IBIG header and footer,
+    with the disclaimer. Its pages are navigable like the real site; more join later.
+  - `/virtual-pagibig/design-system`, `/typography`, `/components`: the style guide, split
+    into three docs pages in a plain layout (no Pag-IBIG chrome, no disclaimer).
+  - `/virtual-pagibig` redirects to the demo.
 - The Vite starter content (`App.tsx`, `App.css`, the hero and logo assets) is removed.
 
 ### Tailwind setup
@@ -192,9 +196,11 @@ about 65 characters, `tabular-nums` for amounts, MID numbers and dates.
   over a dimmed page. Its first use is the disclaimer above; the logged-in portal will reuse it.
 - **Icons:** Lucide (`lucide-react`), 20px, 1.75 stroke, `action` colour inside `tint` tiles.
 
-### Style guide page
+### Style guide pages
 
-`/virtual-pagibig/design-system`, built from the components themselves:
+Changed after approval, at the user's request: the guide is three docs pages (design system:
+colour, spacing and radius; typography; components), and the example screen became the
+demo's home page. Built from the components themselves:
 
 1. Colour: every token as a swatch with its hex, its use, and its contrast ratio computed on
    the page.
