@@ -80,9 +80,11 @@
 /* Defaults so pages outside a concept still render. */
 :root {
   --ink: #1a1a1a;
+  --ink-muted: #5c5c5c;
   --ground: #ffffff;
   --action: #1a1a1a;
   --line: #e5e5e5;
+  --line-strong: #8a8a8a;
   --font-body: system-ui, sans-serif;
 
   --t-title: 1.875rem;

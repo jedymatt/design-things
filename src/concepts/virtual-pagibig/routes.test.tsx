@@ -109,8 +109,3 @@ it("runs the demo inside the Pag-IBIG chrome, with the disclaimer", () => {
   expect(screen.getByRole("dialog")).toBeTruthy();
   expect(screen.queryByRole("navigation", { name: "Concept pages", hidden: true })).toBeNull();
 });
-
-it("sends /virtual-pagibig to the demo", () => {
-  renderAt("/virtual-pagibig");
-  expect(pagibigHeaderLink()).toBeTruthy();
-});

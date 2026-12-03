@@ -18,7 +18,7 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<ConceptsIndex />} />
       <Route path="/virtual-pagibig">
-        <Route index element={<Navigate to="demo" replace />} />
+        <Route index element={<Navigate to="design-system" replace />} />
         <Route path="demo" element={<DemoLayout />}>
           <Route index element={<DemoHome />} />
           <Route path="log-in" element={<LogIn />} />

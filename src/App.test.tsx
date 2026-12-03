@@ -1,22 +1,40 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { expect, it } from "vite-plus/test";
 import { AppRoutes } from "./App.tsx";
 
-it("lists the Virtual Pag-IBIG demo and docs on the index", () => {
+it("links each concept once, to its design system", () => {
   render(
     <MemoryRouter initialEntries={["/"]}>
       <AppRoutes />
     </MemoryRouter>,
   );
-  expect(screen.getByRole("heading", { name: "Virtual Pag-IBIG" })).toBeTruthy();
-  const hrefs = ["Demo", "Design system", "Typography", "Components"].map((name) =>
-    screen.getByRole("link", { name }).getAttribute("href"),
+  const links = screen.getAllByRole("link");
+  expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+    ["Virtual Pag-IBIG", "/virtual-pagibig/design-system"],
+  ]);
+});
+
+it("sends the concept's root to its design system", () => {
+  render(
+    <MemoryRouter initialEntries={["/virtual-pagibig"]}>
+      <AppRoutes />
+    </MemoryRouter>,
   );
-  expect(hrefs).toEqual([
-    "/virtual-pagibig/demo",
-    "/virtual-pagibig/design-system",
-    "/virtual-pagibig/typography",
-    "/virtual-pagibig/components",
+  expect(screen.getByRole("heading", { level: 1, name: "Design system" })).toBeTruthy();
+});
+
+it("shows a breadcrumb back to the front page on the docs pages", () => {
+  render(
+    <MemoryRouter initialEntries={["/virtual-pagibig/typography"]}>
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+  const crumbs = within(screen.getByRole("navigation", { name: "Breadcrumb" })).getAllByRole(
+    "link",
+  );
+  expect(crumbs.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+    ["Design Things", "/"],
+    ["Virtual Pag-IBIG Redesign", "/virtual-pagibig/design-system"],
   ]);
 });
