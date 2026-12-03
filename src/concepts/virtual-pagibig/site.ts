@@ -23,3 +23,11 @@ export const contact = {
 };
 
 export const footerGroups: LinkGroup[] = [];
+
+// The panel's photo is free under the Pexels licence; credit is optional but given.
+export const heroPhotoCredit = {
+  photographer: "Tran Nhu Tuan",
+  photographerHref: "https://www.pexels.com/@kooldark/",
+  photoHref:
+    "https://www.pexels.com/photo/professional-woman-smiling-in-blue-business-suit-29995644/",
+};

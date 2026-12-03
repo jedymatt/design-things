@@ -35,7 +35,9 @@ A redesign of the public pages of [Virtual Pag-IBIG](https://www.pagibigfundserv
 
 The demo opens a disclaimer saying it is not a government site, and its header keeps an "Unofficial concept" label. Don't remove either. The docs pages use a plain layout without the Pag-IBIG header and footer.
 
-The real Pag-IBIG logo and hero photo are not in the repo. To see them locally, put them in `src/concepts/virtual-pagibig/assets/` (both git-ignored): the logo as `logo.svg`, `logo.png` or `logo.webp`, the photo as `hero.jpg`, `hero.png` or `hero.webp`. Without them the header shows a plain square and the name, and the picture panel beside the content is plain navy.
+The real Pag-IBIG logo is not in the repo. To see it locally, put it in `src/concepts/virtual-pagibig/assets/` as `logo.svg`, `logo.png` or `logo.webp` (git-ignored). Without it the header shows a plain square and the name.
+
+The picture beside the content is a free stock photo, not the real site's: [Tran Nhu Tuan on Pexels](https://www.pexels.com/photo/professional-woman-smiling-in-blue-business-suit-29995644/), used under the [Pexels licence](https://www.pexels.com/license/). It was cut out of its background with macOS subject lifting and mirrored, then saved as `stock-hero.jpg` with its outline in `stock-hero-mask.png`. The blue wall behind her is drawn by the page, so a taller page shows more wall instead of a bigger photo. The demo's footer credits the photographer.
 
 The components are built on [Base UI](https://base-ui.com) and styled with Tailwind CSS; classes are merged with [`cn`](https://github.com/shadcn-ui/cn).
 

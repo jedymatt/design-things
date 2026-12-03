@@ -106,3 +106,20 @@ it("leaves focus alone on the first page load", () => {
   renderDemo(demoPaths.home);
   expect(document.activeElement).not.toBe(screen.getByRole("heading", { level: 1 }));
 });
+
+it("shows the stock photo of a smiling officer beside the content", () => {
+  renderDemo(demoPaths.home);
+  const panel = document.querySelector("main div[aria-hidden='true']");
+  expect(panel?.querySelector("img")?.getAttribute("src")).toContain("stock-hero");
+});
+
+it("credits the photographer and Pexels in the footer", () => {
+  renderDemo(demoPaths.home);
+  const footer = screen.getByRole("contentinfo");
+  expect(hrefOf(within(footer).getByRole("link", { name: "Tran Nhu Tuan" }))).toBe(
+    "https://www.pexels.com/@kooldark/",
+  );
+  expect(hrefOf(within(footer).getByRole("link", { name: "Pexels" }))).toBe(
+    "https://www.pexels.com/photo/professional-woman-smiling-in-blue-business-suit-29995644/",
+  );
+});

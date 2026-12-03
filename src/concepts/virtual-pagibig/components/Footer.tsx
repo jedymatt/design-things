@@ -1,5 +1,5 @@
 import { Mail, Phone } from "lucide-react";
-import { type LinkGroup, contact } from "../site.ts";
+import { type LinkGroup, contact, heroPhotoCredit } from "../site.ts";
 import { Link } from "./Link.tsx";
 
 /** Compact footer on navy: help contacts, link groups, and the unofficial line. */
@@ -40,9 +40,20 @@ export function Footer({ groups }: { groups: LinkGroup[] }) {
         ))}
       </div>
       <div className="border-t border-on-action/20">
-        <p className="wrap py-6 text-label font-normal">
-          Unofficial hobby concept. Not connected to Pag-IBIG Fund.
-        </p>
+        <div className="wrap space-y-1 py-6 text-label font-normal">
+          <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+          <p>
+            Photo by{" "}
+            <Link tone="inverse" href={heroPhotoCredit.photographerHref}>
+              {heroPhotoCredit.photographer}
+            </Link>{" "}
+            on{" "}
+            <Link tone="inverse" href={heroPhotoCredit.photoHref}>
+              Pexels
+            </Link>
+            , background removed.
+          </p>
+        </div>
       </div>
     </footer>
   );
