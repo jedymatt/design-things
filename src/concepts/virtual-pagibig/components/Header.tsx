@@ -26,7 +26,7 @@ export function Header({ homeHref, links, loginHref }: HeaderProps) {
           {links.length > 0 && (
             <ul className="hidden items-center gap-6 lg:flex">
               {links.slice(0, MAX_LINKS).map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}

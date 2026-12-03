@@ -1,0 +1,93 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
+import { beforeEach, expect, it } from "vite-plus/test";
+import { AppRoutes } from "../../../App.tsx";
+import { DISCLAIMER_STORAGE_KEY } from "../components/Disclaimer.tsx";
+import { demoPaths } from "./paths.ts";
+import { servicePath, services } from "./services.ts";
+
+function renderDemo(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+}
+
+const hrefOf = (element: HTMLElement) => element.getAttribute("href");
+const main = () => screen.getByRole("main");
+
+// The disclaimer has its own tests; here it is already acknowledged.
+beforeEach(() => {
+  sessionStorage.clear();
+  sessionStorage.setItem(DISCLAIMER_STORAGE_KEY, "1");
+});
+
+it("lists the six services on the home, in the original order", () => {
+  renderDemo(demoPaths.home);
+  const links = within(screen.getByRole("list", { name: "Services" })).getAllByRole("link");
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Be a member",
+    "Pay online",
+    "Apply for and manage loans",
+    "View records",
+    "Update records",
+    "Claim Pag-IBIG savings",
+  ]);
+  expect(links.map(hrefOf)).toEqual([
+    "/virtual-pagibig/demo/be-a-member",
+    "/virtual-pagibig/demo/pay-online",
+    "/virtual-pagibig/demo/loans",
+    "/virtual-pagibig/demo/view-records",
+    "/virtual-pagibig/demo/update-records",
+    "/virtual-pagibig/demo/claim-savings",
+  ]);
+});
+
+it("offers create account and log in under the services", () => {
+  renderDemo(demoPaths.home);
+  expect(hrefOf(within(main()).getByRole("link", { name: "Create account" }))).toBe(
+    demoPaths.createAccount,
+  );
+  expect(hrefOf(within(main()).getByRole("link", { name: "Log in" }))).toBe(demoPaths.logIn);
+});
+
+it("drops the mockup's balance and MID field from the home", () => {
+  renderDemo(demoPaths.home);
+  expect(screen.queryByText(/₱/)).toBeNull();
+  expect(screen.queryByLabelText(/MID/)).toBeNull();
+});
+
+it.each(services)("lists the $title options, each to the not-in-demo page", (service) => {
+  renderDemo(servicePath(service.slug));
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(service.title);
+  const options = within(screen.getByRole("list", { name: service.title })).getAllByRole("link");
+  expect(options).toHaveLength(service.options.length);
+  for (const option of options) expect(hrefOf(option)).toBe(demoPaths.notInDemo);
+  expect(hrefOf(screen.getByRole("link", { name: "All services" }))).toBe(demoPaths.home);
+});
+
+it("opens a service from the home inside the app", async () => {
+  renderDemo(demoPaths.home);
+  await userEvent.click(screen.getByRole("link", { name: "Pay online" }));
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Pay online");
+});
+
+it("shows the not-in-demo page for an unknown demo address", () => {
+  renderDemo("/virtual-pagibig/demo/nope");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("This part isn’t in the demo");
+  expect(hrefOf(screen.getByRole("link", { name: "Go to the real Virtual Pag-IBIG" }))).toBe(
+    "https://www.pagibigfundservices.com/virtualpagibig/",
+  );
+});
+
+it("links FAQs and Contact us in the header to the not-in-demo page", () => {
+  renderDemo(demoPaths.home);
+  const header = screen.getByRole("banner");
+  expect(hrefOf(within(header).getByRole("link", { name: "FAQs" }))).toBe(demoPaths.notInDemo);
+  expect(hrefOf(within(header).getByRole("link", { name: "Contact us" }))).toBe(
+    demoPaths.notInDemo,
+  );
+  expect(hrefOf(within(header).getByRole("link", { name: "Log in" }))).toBe(demoPaths.logIn);
+});

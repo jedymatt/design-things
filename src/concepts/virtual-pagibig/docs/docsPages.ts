@@ -1,3 +1,5 @@
+import { demoPaths } from "../demo/paths.ts";
+
 /** The concept's documentation pages, in nav order. */
 export const docsPages = [
   { label: "Design system", path: "/virtual-pagibig/design-system" },
@@ -6,4 +8,4 @@ export const docsPages = [
 ];
 
 /** The demo: the Virtual Pag-IBIG app itself, in its own chrome. */
-export const demoPage = { label: "Demo", path: "/virtual-pagibig/demo" };
+export const demoPage = { label: "Demo", path: demoPaths.home };

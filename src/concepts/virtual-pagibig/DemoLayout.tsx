@@ -3,14 +3,15 @@ import { Outlet } from "react-router";
 import { Disclaimer } from "./components/Disclaimer.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { Header } from "./components/Header.tsx";
-import { demoHome, footerGroups, headerLinks, loginHref } from "./site.ts";
+import { demoPaths } from "./demo/paths.ts";
+import { footerGroups, headerLinks, loginHref } from "./site.ts";
 import "./theme.css";
 
 /** The Virtual Pag-IBIG app: its header, footer and the disclaimer every visitor sees. */
 export function DemoLayout() {
   return (
     <div className="vp flex min-h-dvh flex-col bg-ground font-sans text-body text-ink">
-      <Header homeHref={demoHome} links={headerLinks} loginHref={loginHref} />
+      <Header homeHref={demoPaths.home} links={headerLinks} loginHref={loginHref} />
       <main className="flex-1">
         <Outlet />
       </main>
