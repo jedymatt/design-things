@@ -41,8 +41,8 @@ The demo should follow the real Virtual Pag-IBIG page by page. FAQs has a real p
   the original order, sentence case. Answers rewritten shorter in plain words; the three
   "create an account" answers (Loyalty Card Plus, online, OFWs) as short step lists.
 - Contact panel: "Questions? Contact us 24/7", the hotline (`tel:` link) and email (`mailto:`)
-  from `site.ts` `contact`, and "Chat with us on the Pag-IBIG Fund website" linking to
-  `https://www.pagibigfund.gov.ph/`. Navy panel in place of the photo.
+  from `site.ts` `contact`, on a navy panel in place of the photo. The real panel's "chat on
+  pagibigfund.gov.ph" is dropped: it leaves `/virtual-pagibig` (user's call).
 - Header: FAQs → `demoPaths.faqs`. Contact us still → `demoPaths.notInDemo`.
 - The FAQ content lives as data (`demo/faqs.ts`), like `services.ts`.
 

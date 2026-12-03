@@ -41,7 +41,7 @@
 - Produces: `demoPaths.faqs = "/virtual-pagibig/demo/faqs"`.
 - Produces: `type Faq = { question: string; answer: string; list?: { ordered: boolean; items: string[] }; note?: string }` and `export const faqs: Faq[]` in `demo/faqs.ts`. Rendered in that order: `answer` paragraph, then the list (`<ol>` if `ordered`, else `<ul>`), then `note` paragraph.
 - Produces: `DemoSplit({ children, aside }: { children: ReactNode; aside?: ReactNode })`; `aside` defaults to `<HeroPanel />`. Existing callers are unchanged.
-- Produces: `ContactPanel()`: navy panel with the h2 "Questions? Contact us 24/7", the hotline (`contact.hotlineHref`, text `contact.hotline`), the email (`mailto:${contact.email}`), and the link "Chat with us on the Pag-IBIG Fund website" to `https://www.pagibigfund.gov.ph/`. All links `tone="inverse"`. Not `aria-hidden`; visible at every width.
+- Produces: `ContactPanel()`: navy panel with the h2 "Questions? Contact us 24/7", the hotline (`contact.hotlineHref`, text `contact.hotline`), and the email (`mailto:${contact.email}`). No chat link (it would leave `/virtual-pagibig`; user's call). Both links `tone="inverse"`. Not `aria-hidden`; visible at every width.
 - Produces: `Faqs()` page: `<BackToServices />`, h1 "Frequently asked questions", then one `<details>` per FAQ with the question in `<summary>`, inside `DemoSplit` with `aside={<ContactPanel />}`.
 
 - [ ] **Step 1: Write the failing tests** in `demo/demo.test.tsx`, and replace the existing test `"links FAQs and Contact us in the header to the not-in-demo page"` with the first two below:
@@ -91,9 +91,7 @@ it("shows the contact panel on the FAQs page", () => {
   expect(hrefOf(within(panel).getByRole("link", { name: "contactus@pagibigfund.gov.ph" }))).toBe(
     "mailto:contactus@pagibigfund.gov.ph",
   );
-  expect(
-    hrefOf(within(panel).getByRole("link", { name: "Chat with us on the Pag-IBIG Fund website" })),
-  ).toBe("https://www.pagibigfund.gov.ph/");
+  expect(within(panel).getAllByRole("link")).toHaveLength(2);
 });
 
 it("keeps the unofficial label and the way back on the FAQs page", () => {
