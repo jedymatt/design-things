@@ -1,0 +1,14 @@
+# Never upload these from a local deploy (vercel deploy reads this, not .gitignore).
+
+# Real Pag-IBIG logo and the real site's hero photo: local only
+src/concepts/virtual-pagibig/assets/logo.*
+src/concepts/virtual-pagibig/assets/hero.*
+
+# Local notes and scratch
+.remember
+.superpowers
+*.local
+
+# Built and installed on Vercel
+node_modules
+dist
