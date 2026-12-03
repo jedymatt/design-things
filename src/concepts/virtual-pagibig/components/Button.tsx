@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { cn } from "../lib/cn.ts";
+import { Anchor } from "./Anchor.tsx";
 
 type ElementProps =
   | ({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>)
@@ -27,7 +28,7 @@ export function Button({ variant = "primary", fullWidth, className, ...element }
 
 /** A link when given `href`, otherwise a button that defaults to type="button". */
 function ButtonElement(props: ElementProps) {
-  if (props.href !== undefined) return <a {...props} />;
+  if (props.href !== undefined) return <Anchor {...props} />;
   const { type = "button", ...button } = props;
   return <button {...button} type={type} />;
 }

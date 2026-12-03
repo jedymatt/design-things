@@ -1,4 +1,5 @@
 import type { NavLink } from "../site.ts";
+import { Anchor } from "./Anchor.tsx";
 import { Button } from "./Button.tsx";
 import { Link } from "./Link.tsx";
 import { Logo } from "./Logo.tsx";
@@ -12,7 +13,7 @@ export function Header({ homeHref, links, loginHref }: HeaderProps) {
   return (
     <header className="border-b border-line bg-ground">
       <div className="wrap flex h-16 items-center gap-4">
-        <a href={homeHref} className="min-w-0">
+        <Anchor href={homeHref} className="min-w-0">
           <Logo
             caption={
               <span className="text-label whitespace-nowrap text-ink-muted sm:rounded-control sm:border sm:border-line sm:px-2">
@@ -20,7 +21,7 @@ export function Header({ homeHref, links, loginHref }: HeaderProps) {
               </span>
             }
           />
-        </a>
+        </Anchor>
         <nav aria-label="Main" className="ml-auto flex shrink-0 items-center gap-6">
           {links.length > 0 && (
             <ul className="hidden items-center gap-6 lg:flex">

@@ -1,5 +1,6 @@
 import { ChevronRight, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { Anchor } from "./Anchor.tsx";
 
 /** A flat list of tasks: one tap goes straight to the task. */
 export function TaskList({ children }: { children: ReactNode }) {
@@ -16,7 +17,7 @@ type TaskRowProps = {
 export function TaskRow({ href, icon: Icon, title, description }: TaskRowProps) {
   return (
     <li className="border-b border-line">
-      <a
+      <Anchor
         href={href}
         className="flex min-h-14 items-center gap-3 px-3 py-3 transition-colors duration-150 hover:bg-surface"
       >
@@ -30,7 +31,7 @@ export function TaskRow({ href, icon: Icon, title, description }: TaskRowProps) 
           )}
         </span>
         <ChevronRight aria-hidden className="size-5 shrink-0 text-ink-muted" strokeWidth={1.75} />
-      </a>
+      </Anchor>
     </li>
   );
 }

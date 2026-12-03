@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { expect, it } from "vite-plus/test";
 import { Button } from "./Button.tsx";
 
@@ -13,7 +14,7 @@ it("keeps an explicit submit type", () => {
 });
 
 it("renders a link when given href", () => {
-  render(<Button href="/register">Create account</Button>);
+  render(<Button href="/register">Create account</Button>, { wrapper: MemoryRouter });
   expect(screen.getByRole("link", { name: "Create account" }).getAttribute("href")).toBe(
     "/register",
   );
