@@ -28,3 +28,6 @@ dist-ssr
 
 # Brainstorm mockups
 .superpowers/
+
+# Real Pag-IBIG logo: local only
+src/concepts/virtual-pagibig/assets/logo.*
