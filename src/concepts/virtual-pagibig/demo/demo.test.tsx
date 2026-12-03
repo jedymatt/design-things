@@ -136,16 +136,12 @@ it("opens an answer when its question is clicked", async () => {
   expect(first.open).toBe(true);
 });
 
-it("shows the contact panel on the FAQs page", () => {
+it("leaves the contacts to the footer on the FAQs page, beside the usual photo", () => {
   renderDemo(demoPaths.faqs);
-  const panel = screen.getByRole("region", { name: "Questions? Contact us 24/7" });
-  expect(hrefOf(within(panel).getByRole("link", { name: "(02) 8724-4244" }))).toBe(
-    "tel:+63287244244",
-  );
-  expect(hrefOf(within(panel).getByRole("link", { name: "contactus@pagibigfund.gov.ph" }))).toBe(
-    "mailto:contactus@pagibigfund.gov.ph",
-  );
-  expect(within(panel).getAllByRole("link")).toHaveLength(2);
+  expect(within(main()).queryByRole("link", { name: "(02) 8724-4244" })).toBeNull();
+  expect(within(main()).queryByRole("link", { name: "contactus@pagibigfund.gov.ph" })).toBeNull();
+  const panel = main().querySelector("div[aria-hidden='true']");
+  expect(panel?.querySelector("img")?.getAttribute("src")).toContain("stock-hero");
 });
 
 it("keeps the unofficial label and the way back on the FAQs page", () => {

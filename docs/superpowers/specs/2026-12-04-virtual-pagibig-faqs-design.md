@@ -28,8 +28,9 @@ The demo should follow the real Virtual Pag-IBIG page by page. FAQs has a real p
 
 ## Approaches
 
-1. **Split with a contact panel** (picked): questions left, contact panel right from 64rem, as on
-   the real page; below the questions on phones.
+1. **The demo's usual split** (picked): questions left, the stock photo right from 64rem, like every
+   other demo page. A contact panel in place of the photo, as on the real page, was built and then
+   dropped by the user: the footer's "Need help?" already shows the same hotline and email.
 2. One long column of all 10 answers, as the original: rejected; a 5,000px wall of text works
    against "simpler than the original".
 
@@ -40,9 +41,9 @@ The demo should follow the real Virtual Pag-IBIG page by page. FAQs has a real p
 - The 10 questions as native `<details>`/`<summary>` rows, all closed by default; questions in
   the original order, sentence case. Answers rewritten shorter in plain words; the three
   "create an account" answers (Loyalty Card Plus, online, OFWs) as short step lists.
-- Contact panel: "Questions? Contact us 24/7", the hotline (`tel:` link) and email (`mailto:`)
-  from `site.ts` `contact`, on a navy panel in place of the photo. The real panel's "chat on
-  pagibigfund.gov.ph" is dropped: it leaves `/virtual-pagibig` (user's call).
+- No contact panel: the footer's "Need help?" carries the hotline and email (user's call).
+- The footer's "More" group repeats the header's links, so phones (where the header hides them)
+  can reach FAQs.
 - Header: FAQs → `demoPaths.faqs`. Contact us still → `demoPaths.notInDemo`.
 - The FAQ content lives as data (`demo/faqs.ts`), like `services.ts`.
 

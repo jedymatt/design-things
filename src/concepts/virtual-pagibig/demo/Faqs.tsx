@@ -1,13 +1,12 @@
 import { ChevronDown } from "lucide-react";
 import { BackToServices } from "./BackToServices.tsx";
-import { ContactPanel } from "./ContactPanel.tsx";
 import { DemoSplit } from "./DemoSplit.tsx";
 import { type Faq, faqs } from "./faqs.ts";
 
 /** The real FAQs page, folded: one row per question, closed until opened. */
 export function Faqs() {
   return (
-    <DemoSplit aside={<ContactPanel />}>
+    <DemoSplit>
       <BackToServices />
       <h1 className="mt-6 text-title">Frequently asked questions</h1>
       <div className="mt-6 border-t border-line">
