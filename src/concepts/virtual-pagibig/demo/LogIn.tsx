@@ -12,7 +12,7 @@ export function LogIn() {
       <h1 className="mt-6 text-title">Log in</h1>
       <DemoForm submitLabel="Log in">
         <TextField label="Email address" type="email" autoComplete="off" />
-        <TextField label="Password" type="password" autoComplete="off" />
+        <TextField label="Password" type="password" autoComplete="new-password" />
       </DemoForm>
       <ul className="mt-6 space-y-3">
         <li>

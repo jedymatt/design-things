@@ -57,3 +57,25 @@ it("lets a long word in a hint or an error wrap instead of widening the page", (
   expect(document.getElementById(errorId)?.className).toContain("break-words");
   expect(document.getElementById(errorId)?.className).toContain("minmax(0,1fr)");
 });
+
+it.each([
+  [
+    "text field",
+    () => <TextField label="Mobile number" hint="11 digits" aria-describedby="extra" />,
+  ],
+  [
+    "select",
+    () => (
+      <Select label="Mobile number" hint="11 digits" aria-describedby="extra">
+        <option>One</option>
+      </Select>
+    ),
+  ],
+])("keeps a caller's own aria-describedby alongside the hint on a %s", (_, field) => {
+  render(field());
+  const ids = (screen.getByLabelText("Mobile number").getAttribute("aria-describedby") ?? "").split(
+    " ",
+  );
+  expect(ids).toContain("extra");
+  expect(ids.map((id) => document.getElementById(id)?.textContent)).toContain("11 digits");
+});

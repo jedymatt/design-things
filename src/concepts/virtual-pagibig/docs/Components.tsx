@@ -156,7 +156,7 @@ export function Components() {
               inputMode="tel"
             />
             <TextField
-              label="Pag-IBIG MID No. "
+              label="Pag-IBIG MID No."
               hint="12 digits, on your Loyalty Card or payslip"
               defaultValue="1210-4587"
               error="Enter all 12 digits of your MID number"

@@ -13,14 +13,24 @@ type SelectProps = {
 } & SelectHTMLAttributes<HTMLSelectElement>;
 
 /** A native <select> (its picker is best on phones), wired into Base UI's Field. */
-export function Select({ label, hint, error, className, children, ...select }: SelectProps) {
+export function Select({
+  label,
+  hint,
+  error,
+  className,
+  children,
+  "aria-describedby": describedBy,
+  ...select
+}: SelectProps) {
   return (
     <FieldFrame label={label} hint={hint} error={error}>
       <div className="relative">
+        {/* Field.Control merges a caller's aria-describedby with the hint and error ids. */}
         <Field.Control
+          aria-describedby={describedBy}
           render={(props) => (
             <select
-              {...mergeProps<"select">(props as SelectHTMLAttributes<HTMLSelectElement>, select)}
+              {...mergeProps<"select">(props, select)}
               className={cn(
                 "h-12 w-full appearance-none rounded-control border border-line-strong bg-ground pr-12 pl-4 text-body text-ink data-invalid:border-danger",
                 className,

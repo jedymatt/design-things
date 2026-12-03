@@ -38,24 +38,27 @@
   }
 }
 
-.vp :focus-visible {
-  outline: 3px solid var(--action);
-  outline-offset: 2px;
-}
+/* In Tailwind's base layer, so a utility on a component can still override them. */
+@layer base {
+  .vp :focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 2px;
+  }
 
-.vp [data-tone="inverse"] :focus-visible {
-  outline-color: var(--on-action);
-}
+  .vp [data-tone="inverse"] :focus-visible {
+    outline-color: var(--on-action);
+  }
 
-/* A title focused after a page change isn't something to act on, so it gets no ring. */
-.vp [tabindex="-1"]:focus-visible {
-  outline: none;
-}
+  /* A title focused after a page change isn't something to act on, so it gets no ring. */
+  .vp [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .vp *,
-  .vp *::before,
-  .vp *::after {
-    transition: none !important;
+  @media (prefers-reduced-motion: reduce) {
+    .vp *,
+    .vp *::before,
+    .vp *::after {
+      transition: none !important;
+    }
   }
 }

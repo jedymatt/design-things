@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { StrictMode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { AppRoutes } from "../../../App.tsx";
@@ -134,3 +135,16 @@ it.each(["/virtual-pagibig/demo/pay-online/housing-loan", "/virtual-pagibig/nope
     expect(screen.getByText("Unofficial concept")).toBeTruthy();
   },
 );
+
+it("leaves focus and scroll alone on the first page load under StrictMode too", () => {
+  const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  render(
+    <StrictMode>
+      <MemoryRouter initialEntries={[demoPaths.home]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </StrictMode>,
+  );
+  expect(document.activeElement).not.toBe(screen.getByRole("heading", { level: 1 }));
+  expect(scrollTo).not.toHaveBeenCalled();
+});

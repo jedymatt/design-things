@@ -1,7 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { expect, it } from "vite-plus/test";
+import { afterEach, expect, it, vi } from "vite-plus/test";
 import { Header } from "./Header.tsx";
+
+afterEach(() => vi.restoreAllMocks());
 
 it("always shows the unofficial label and the log in action", () => {
   render(<Header homeHref="/virtual-pagibig/demo" links={[]} loginHref="#log-in" />, {
@@ -27,4 +29,16 @@ it("links the logo to the demo's home", () => {
   expect(screen.getByRole("link", { name: /virtual pag-ibig/i }).getAttribute("href")).toBe(
     "/virtual-pagibig/demo",
   );
+});
+
+it("lists two links to the same address without a React key clash", () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  const links = [
+    { label: "FAQs", href: "/not-in-demo" },
+    { label: "Contact us", href: "/not-in-demo" },
+  ];
+  render(<Header homeHref="/virtual-pagibig/demo" links={links} loginHref="#log-in" />, {
+    wrapper: MemoryRouter,
+  });
+  expect(error).not.toHaveBeenCalled();
 });

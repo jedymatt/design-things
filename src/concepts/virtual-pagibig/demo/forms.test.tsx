@@ -69,7 +69,11 @@ it.each([demoPaths.logIn, demoPaths.updateRecords])(
     renderDemo(path);
     const controls = main().querySelectorAll("input, select");
     expect(controls.length).toBeGreaterThan(0);
-    for (const control of controls) expect(control.getAttribute("autocomplete")).toBe("off");
+    for (const control of controls) {
+      // Browsers ignore "off" on passwords; "new-password" keeps saved ones from filling in.
+      const expected = control.getAttribute("type") === "password" ? "new-password" : "off";
+      expect(control.getAttribute("autocomplete")).toBe(expected);
+    }
   },
 );
 

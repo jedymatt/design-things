@@ -2,15 +2,33 @@
  * The colour tokens the style guide documents. Values live only in theme.css;
  * the page reads them from CSS, so this list holds names, uses and what to check.
  */
+export type TokenName =
+  | "ink"
+  | "ink-muted"
+  | "action"
+  | "action-hover"
+  | "on-action"
+  | "tint"
+  | "surface"
+  | "ground"
+  | "line"
+  | "line-strong"
+  | "danger"
+  | "danger-tint"
+  | "success"
+  | "success-tint"
+  | "warning"
+  | "warning-tint";
+
 export type ColourToken = {
-  name: string;
+  name: TokenName;
   use: string;
   /** Contrast pairs to report, as [foreground, background] token names. */
-  checks: [string, string][];
+  checks: [TokenName, TokenName][];
   note?: string;
 };
 
-const onLightGrounds = (name: string): [string, string][] => [
+const onLightGrounds = (name: TokenName): [TokenName, TokenName][] => [
   [name, "ground"],
   [name, "surface"],
   [name, "tint"],

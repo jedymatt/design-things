@@ -8,7 +8,7 @@ export function Footer({ groups }: { groups: LinkGroup[] }) {
     <footer data-tone="inverse" className="bg-action text-on-action">
       <div className="wrap grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-8 py-12">
         <section>
-          <h3 className="text-subhead">Need help?</h3>
+          <h2 className="text-subhead">Need help?</h2>
           <ul className="mt-4 space-y-3">
             <li className="flex items-center gap-3">
               <Phone aria-hidden className="size-5 shrink-0" strokeWidth={1.75} />
@@ -18,7 +18,7 @@ export function Footer({ groups }: { groups: LinkGroup[] }) {
             </li>
             <li className="flex items-center gap-3">
               <Mail aria-hidden className="size-5 shrink-0" strokeWidth={1.75} />
-              <Link tone="inverse" href={`mailto:${contact.email}`} className="break-words">
+              <Link tone="inverse" href={`mailto:${contact.email}`} className="min-w-0 break-words">
                 {contact.email}
               </Link>
             </li>
@@ -26,10 +26,10 @@ export function Footer({ groups }: { groups: LinkGroup[] }) {
         </section>
         {groups.map((group) => (
           <section key={group.title}>
-            <h3 className="text-subhead">{group.title}</h3>
+            <h2 className="text-subhead">{group.title}</h2>
             <ul className="mt-4 space-y-3">
               {group.links.map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link tone="inverse" href={link.href}>
                     {link.label}
                   </Link>

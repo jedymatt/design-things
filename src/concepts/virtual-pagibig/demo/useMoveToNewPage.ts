@@ -7,13 +7,13 @@ import { useLocation } from "react-router";
  */
 export function useMoveToNewPage() {
   const { pathname } = useLocation();
-  const firstLoad = useRef(true);
+  // The page we last acted on. Comparing with it, rather than flagging the first run, keeps
+  // StrictMode's second run of the effect in dev from counting as a page change.
+  const lastPath = useRef(pathname);
 
   useEffect(() => {
-    if (firstLoad.current) {
-      firstLoad.current = false;
-      return;
-    }
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
     window.scrollTo(0, 0);
     const title = document.querySelector<HTMLElement>("main h1");
     if (!title) return;
