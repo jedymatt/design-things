@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router";
 import { DemoLayout } from "./concepts/virtual-pagibig/DemoLayout.tsx";
 import { DocsLayout } from "./concepts/virtual-pagibig/DocsLayout.tsx";
 import { CreateAccount } from "./concepts/virtual-pagibig/demo/CreateAccount.tsx";
+import { Faqs } from "./concepts/virtual-pagibig/demo/Faqs.tsx";
 import { DemoHome } from "./concepts/virtual-pagibig/demo/Home.tsx";
 import { LogIn } from "./concepts/virtual-pagibig/demo/LogIn.tsx";
 import { NotInDemo } from "./concepts/virtual-pagibig/demo/NotInDemo.tsx";
@@ -24,6 +25,7 @@ export function AppRoutes() {
           <Route path="log-in" element={<LogIn />} />
           <Route path="create-account" element={<CreateAccount />} />
           <Route path="update-records" element={<UpdateRecords />} />
+          <Route path="faqs" element={<Faqs />} />
           <Route path="not-in-demo" element={<NotInDemo />} />
           <Route path=":service" element={<ServiceMenu />} />
           <Route path="*" element={<NotInDemo />} />

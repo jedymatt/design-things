@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { AppRoutes } from "../../../App.tsx";
 import { DISCLAIMER_STORAGE_KEY } from "../components/Disclaimer.tsx";
+import { faqs } from "./faqs.ts";
 import { demoPaths } from "./paths.ts";
 import { servicePath, services } from "./services.ts";
 
@@ -84,14 +85,57 @@ it("shows the not-in-demo page for an unknown demo address", () => {
   );
 });
 
-it("links FAQs and Contact us in the header to the not-in-demo page", () => {
+it("opens the FAQs page from the header inside the app", async () => {
   renderDemo(demoPaths.home);
   const header = screen.getByRole("banner");
-  expect(hrefOf(within(header).getByRole("link", { name: "FAQs" }))).toBe(demoPaths.notInDemo);
+  const faqsLink = within(header).getByRole("link", { name: "FAQs" });
+  expect(hrefOf(faqsLink)).toBe("/virtual-pagibig/demo/faqs");
+  await userEvent.click(faqsLink);
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Frequently asked questions");
+});
+
+it("still links Contact us in the header to the not-in-demo page", () => {
+  renderDemo(demoPaths.home);
+  const header = screen.getByRole("banner");
   expect(hrefOf(within(header).getByRole("link", { name: "Contact us" }))).toBe(
     demoPaths.notInDemo,
   );
   expect(hrefOf(within(header).getByRole("link", { name: "Log in" }))).toBe(demoPaths.logIn);
+});
+
+it("lists the ten questions in the original order, all closed", () => {
+  renderDemo(demoPaths.faqs);
+  const rows = main().querySelectorAll("details");
+  expect([...rows].map((row) => row.querySelector("summary")?.textContent)).toEqual(
+    faqs.map((faq) => faq.question),
+  );
+  expect(rows).toHaveLength(10);
+  for (const row of rows) expect(row.open).toBe(false);
+});
+
+it("opens an answer when its question is clicked", async () => {
+  renderDemo(demoPaths.faqs);
+  const first = main().querySelector("details")!;
+  await userEvent.click(within(first).getByText(faqs[0].question));
+  expect(first.open).toBe(true);
+});
+
+it("shows the contact panel on the FAQs page", () => {
+  renderDemo(demoPaths.faqs);
+  const panel = screen.getByRole("region", { name: "Questions? Contact us 24/7" });
+  expect(hrefOf(within(panel).getByRole("link", { name: "(02) 8724-4244" }))).toBe(
+    "tel:+63287244244",
+  );
+  expect(hrefOf(within(panel).getByRole("link", { name: "contactus@pagibigfund.gov.ph" }))).toBe(
+    "mailto:contactus@pagibigfund.gov.ph",
+  );
+  expect(within(panel).getAllByRole("link")).toHaveLength(2);
+});
+
+it("keeps the unofficial label and the way back on the FAQs page", () => {
+  renderDemo(demoPaths.faqs);
+  expect(screen.getByText("Unofficial concept")).toBeTruthy();
+  expect(hrefOf(screen.getByRole("link", { name: "All services" }))).toBe(demoPaths.home);
 });
 
 it("moves focus to the new page's title and scrolls to the top after a page change", async () => {
