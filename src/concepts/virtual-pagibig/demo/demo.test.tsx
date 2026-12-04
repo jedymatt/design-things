@@ -234,3 +234,39 @@ it("leaves focus and scroll alone on the first page load under StrictMode too", 
   expect(document.activeElement).not.toBe(screen.getByRole("heading", { level: 1 }));
   expect(scrollTo).not.toHaveBeenCalled();
 });
+
+it.each([demoPaths.logIn, demoPaths.createAccount])(
+  "puts %s in the auth layout: only the logo up top, no photo, a slim footer",
+  (path) => {
+    renderDemo(path);
+    const header = screen.getByRole("banner");
+    expect(within(header).getAllByRole("link")).toHaveLength(1);
+    expect(within(header).getByText("Unofficial concept")).toBeTruthy();
+    expect(main().querySelector("img")).toBeNull();
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByRole("link", { name: "(02) 8724-4244" })).toBeTruthy();
+    expect(within(footer).getByRole("link", { name: "contactus@pagibigfund.gov.ph" })).toBeTruthy();
+    expect(within(footer).getByText(/not connected to pag-ibig fund/i)).toBeTruthy();
+    expect(within(footer).queryByRole("heading", { name: "More" })).toBeNull();
+    expect(within(footer).queryByRole("link", { name: "Tran Nhu Tuan" })).toBeNull();
+  },
+);
+
+it.each([demoPaths.logIn, demoPaths.createAccount])(
+  "leaves the way home to the logo on %s, with no All services link",
+  (path) => {
+    renderDemo(path);
+    expect(within(main()).queryByRole("link", { name: "All services" })).toBeNull();
+    expect(hrefOf(screen.getByRole("link", { name: /virtual pag-ibig/i }))).toBe(demoPaths.home);
+  },
+);
+
+it("moves focus to the new title when going into the auth layout and back out", async () => {
+  const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  renderDemo(demoPaths.home);
+  await userEvent.click(within(main()).getByRole("link", { name: "Log in" }));
+  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1, name: "Log in" }));
+  await userEvent.click(screen.getByRole("link", { name: /virtual pag-ibig/i }));
+  expect(document.activeElement?.tagName).toBe("H1");
+  expect(scrollTo).toHaveBeenCalledTimes(2);
+});

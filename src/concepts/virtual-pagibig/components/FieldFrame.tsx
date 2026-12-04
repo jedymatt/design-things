@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 type FieldFrameProps = {
   label: string;
+  /** A link beside the label, outside it, such as "Forgot password?". */
+  labelAction?: ReactNode;
   hint?: string;
   error?: string;
   children: ReactNode;
@@ -16,10 +18,13 @@ type FieldFrameProps = {
  * browser's own check still speaks: a made-up "juan" in an email field says what's wrong
  * instead of only turning red.
  */
-export function FieldFrame({ label, hint, error, children }: FieldFrameProps) {
+export function FieldFrame({ label, labelAction, hint, error, children }: FieldFrameProps) {
   return (
     <Field.Root invalid={Boolean(error)}>
-      <Field.Label className="block text-label">{label}</Field.Label>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <Field.Label className="block text-label">{label}</Field.Label>
+        {labelAction && <span className="text-label">{labelAction}</span>}
+      </div>
       <div className="mt-2">{children}</div>
       {hint && (
         <Field.Description className="mt-2 text-label font-normal break-words text-ink-muted">

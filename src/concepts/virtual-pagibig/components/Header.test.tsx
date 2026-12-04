@@ -42,3 +42,10 @@ it("lists two links to the same address without a React key clash", () => {
   });
   expect(error).not.toHaveBeenCalled();
 });
+
+it("shows only the logo when it has no links and no log in action", () => {
+  render(<Header homeHref="/virtual-pagibig/demo" />, { wrapper: MemoryRouter });
+  expect(screen.getAllByRole("link")).toHaveLength(1);
+  expect(screen.queryByRole("navigation")).toBeNull();
+  expect(screen.getByText("Unofficial concept")).toBeTruthy();
+});

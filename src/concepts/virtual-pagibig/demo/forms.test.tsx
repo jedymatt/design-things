@@ -84,12 +84,29 @@ it("hides the password as it's typed", () => {
 
 it("links the log in help to the not-in-demo page and offers create account", () => {
   renderDemo(demoPaths.logIn);
-  for (const name of ["I forgot my password", "First time logging in", "Unlock my account"]) {
+  for (const name of ["Forgot password?", "First time logging in", "Unlock my account"]) {
     expect(hrefOf(screen.getByRole("link", { name }))).toBe(demoPaths.notInDemo);
   }
   expect(hrefOf(within(main()).getByRole("link", { name: "Create account" }))).toBe(
     demoPaths.createAccount,
   );
+});
+
+it("puts Forgot password? beside the Password label, outside it", () => {
+  renderDemo(demoPaths.logIn);
+  expect(screen.getByLabelText("Password").getAttribute("type")).toBe("password");
+  const label = screen.getByText("Password", { selector: "label" });
+  expect(label.querySelector("a")).toBeNull();
+  expect(
+    label.parentElement?.contains(screen.getByRole("link", { name: "Forgot password?" })),
+  ).toBe(true);
+});
+
+it("says the log in is a demo in a quiet line under the title, not a warning box", () => {
+  renderDemo(demoPaths.logIn);
+  const line = screen.getByText(/Demo only: use made-up details/);
+  expect(line.tagName).toBe("P");
+  expect(screen.queryByText("Demo only", { exact: true })).toBeNull();
 });
 
 it("offers three ways to create an account", () => {

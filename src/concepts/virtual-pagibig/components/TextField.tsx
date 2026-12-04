@@ -1,17 +1,25 @@
 import { Field } from "@base-ui/react/field";
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactNode } from "react";
 import { cn } from "../lib/cn.ts";
 import { FieldFrame } from "./FieldFrame.tsx";
 
 type TextFieldProps = {
   label: string;
+  labelAction?: ReactNode;
   hint?: string;
   error?: string;
 } & InputHTMLAttributes<HTMLInputElement>;
 
-export function TextField({ label, hint, error, className, ...input }: TextFieldProps) {
+export function TextField({
+  label,
+  labelAction,
+  hint,
+  error,
+  className,
+  ...input
+}: TextFieldProps) {
   return (
-    <FieldFrame label={label} hint={hint} error={error}>
+    <FieldFrame label={label} labelAction={labelAction} hint={hint} error={error}>
       <Field.Control
         {...input}
         className={cn(
