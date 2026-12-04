@@ -31,7 +31,10 @@ type AccordionTriggerProps = WithClassName<BaseAccordion.Trigger.Props> & {
   headingLevel?: 2 | 3 | 4;
 };
 
-/** The row's question: Base UI's header and trigger, with a chevron that turns as it opens. */
+/**
+ * The row's question: Base UI's header and trigger, with a chevron that turns as it opens. The
+ * header sticks to the top while its open answer scrolls past, and leaves with its row.
+ */
 export function AccordionTrigger({
   headingLevel = 3,
   className,
@@ -40,7 +43,7 @@ export function AccordionTrigger({
 }: AccordionTriggerProps) {
   const Heading = `h${headingLevel}` as const;
   return (
-    <BaseAccordion.Header render={<Heading />}>
+    <BaseAccordion.Header render={<Heading />} className="sticky top-0 z-10 bg-ground">
       <BaseAccordion.Trigger
         {...trigger}
         className={cn(
