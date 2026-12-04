@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { cn } from "../lib/cn.ts";
 import { type Faq, faqs } from "./faqs.ts";
 
 /**
@@ -27,12 +28,21 @@ export function Faqs() {
 function FaqRow({ faq }: { faq: Faq }) {
   const List = faq.list?.ordered ? "ol" : "ul";
   return (
-    <details className="group border-b border-line">
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
+    <details
+      className={cn(
+        "group border-b border-line [interpolate-size:allow-keywords]",
+        // Slide the answer open and closed where the browser can animate ::details-content;
+        // elsewhere it just opens.
+        "details-content:h-0 details-content:overflow-hidden details-content:opacity-0",
+        "details-content:transition-[height,opacity,content-visibility] details-content:duration-200 details-content:ease-out details-content:[transition-behavior:allow-discrete]",
+        "open:details-content:h-auto open:details-content:opacity-100",
+      )}
+    >
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 font-medium transition-colors duration-150 hover:text-action [&::-webkit-details-marker]:hidden">
         {faq.question}
         <ChevronDown
           aria-hidden
-          className="mt-0.5 size-5 shrink-0 transition-transform group-open:rotate-180"
+          className="mt-0.5 size-5 shrink-0 transition-transform duration-200 ease-out group-open:rotate-180"
           strokeWidth={2}
         />
       </summary>

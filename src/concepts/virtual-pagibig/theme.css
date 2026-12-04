@@ -57,7 +57,8 @@
   @media (prefers-reduced-motion: reduce) {
     .vp *,
     .vp *::before,
-    .vp *::after {
+    .vp *::after,
+    .vp *::details-content {
       transition: none !important;
     }
   }
