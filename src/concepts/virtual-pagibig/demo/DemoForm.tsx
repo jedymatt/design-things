@@ -8,6 +8,11 @@ type DemoFormProps = {
   /** How it says so up front: a warning panel, or a quiet centred line under the title. */
   notice?: "panel" | "line";
   children: ReactNode;
+  /**
+   * Takes over the submit: called with the form's data instead of showing the "nothing was
+   * sent" notice, for pages that answer a submit themselves (Log in's wrong-password message).
+   */
+  onDemoSubmit?: (data: FormData) => void;
 };
 
 /**
@@ -15,7 +20,7 @@ type DemoFormProps = {
  * after a submit (by button or Enter) in a status region that screen readers announce.
  * A plain form with noValidate: made-up details like "juan" for an email still submit.
  */
-export function DemoForm({ submitLabel, notice = "panel", children }: DemoFormProps) {
+export function DemoForm({ submitLabel, notice = "panel", children, onDemoSubmit }: DemoFormProps) {
   const [sent, setSent] = useState(false);
 
   return (
@@ -36,7 +41,8 @@ export function DemoForm({ submitLabel, notice = "panel", children }: DemoFormPr
           className="space-y-6"
           onSubmit={(event) => {
             event.preventDefault();
-            setSent(true);
+            if (onDemoSubmit) onDemoSubmit(new FormData(event.currentTarget));
+            else setSent(true);
           }}
         >
           {children}

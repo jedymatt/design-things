@@ -39,6 +39,8 @@ task against the original: log in, get back in when stuck, and start an account.
 - Every send is followed by a confirmation that says where it went and what happens next.
 - Phone first: the right keyboard per field (`type`, `inputmode`, `autocomplete`), the primary
   button reachable above the phone keyboard on long forms, nothing important inside an image.
+  In the demo autofill stays off; see the demo's "keeps the browser from filling in real details"
+  rule.
 - Keyboard first: real links and buttons only; Tab order follows the visual order; the concept's
   3px focus ring everywhere.
 - Help (hotline and email) on every page, as the auth layout's slim footer already does.
