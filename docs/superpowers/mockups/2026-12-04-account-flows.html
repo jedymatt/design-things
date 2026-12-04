@@ -1,0 +1,2113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Virtual Pag-IBIG concept: account pages, proposed design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------- Board (the page you review) ---------- */
+      :root {
+        --b-ink: #18202c;
+        --b-muted: #5b6474;
+        --b-faint: #8a93a3;
+        --b-line: #e2e5ea;
+        --b-ground: #eceef2;
+        --s1: #7c8594;
+        --s2: #b7791f;
+        --s3: #dd5b14;
+        --s4: #c53030;
+        --s0: #2f855a;
+        --dec: #1d3f8f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: var(--b-ink);
+        background: var(--b-ground);
+        -webkit-font-smoothing: antialiased;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #fff;
+        border-bottom: 1px solid var(--b-line);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 0 28px;
+        height: 64px;
+      }
+      .top .ttl {
+        font-weight: 650;
+        line-height: 1.25;
+      }
+      .top .ttl small {
+        display: block;
+        font-weight: 400;
+        font-size: 12.5px;
+        color: var(--b-muted);
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        margin: 0 auto;
+      }
+      .tabs a {
+        text-decoration: none;
+        color: var(--b-muted);
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: 550;
+        font-size: 15px;
+      }
+      .tabs a:hover {
+        background: var(--b-ground);
+        color: var(--b-ink);
+      }
+      .tabs a[aria-current="true"] {
+        background: #e8eefc;
+        color: #1f3f7f;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid #d4d8df;
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .seg button {
+        font: inherit;
+        font-size: 14px;
+        border: 0;
+        background: #fff;
+        padding: 7px 14px;
+        cursor: pointer;
+        color: var(--b-muted);
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--b-ink);
+        color: #fff;
+      }
+      .seg button:focus-visible,
+      .tabs a:focus-visible {
+        outline: 2px solid #1f3f7f;
+        outline-offset: 2px;
+      }
+
+      section.flow {
+        padding: 40px 28px 56px;
+        border-bottom: 1px solid var(--b-line);
+        scroll-margin-top: 64px;
+      }
+      .flow-head {
+        max-width: 860px;
+        margin-bottom: 26px;
+      }
+      .flow-head h2 {
+        margin: 0 0 6px;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+      .flow-head p {
+        margin: 0;
+        color: var(--b-muted);
+      }
+      .row {
+        display: flex;
+        gap: 36px;
+        overflow-x: auto;
+        padding: 4px 4px 24px;
+        align-items: flex-start;
+        scroll-snap-type: x proximity;
+      }
+      .shot {
+        flex: none;
+        width: 390px;
+        scroll-snap-align: start;
+      }
+      .desktop .shot {
+        width: 620px;
+      }
+      .shot-cap {
+        margin-bottom: 10px;
+      }
+      .shot-cap .n {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--b-faint);
+      }
+      .shot-cap h3 {
+        margin: 2px 0 0;
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .shot-cap .st {
+        display: inline-block;
+        margin-left: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 999px;
+        vertical-align: 2px;
+      }
+      .st.new {
+        background: #e6edfb;
+        color: var(--dec);
+      }
+      .st.upd {
+        background: #eaf5ee;
+        color: #1d6b45;
+      }
+      .arrow {
+        flex: none;
+        align-self: center;
+        color: var(--b-faint);
+        font-size: 26px;
+        margin: 0 -18px;
+      }
+      .why {
+        margin-top: 14px;
+        font-size: 14.5px;
+      }
+      .why ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        color: var(--b-muted);
+      }
+      .why li {
+        margin: 3px 0;
+      }
+      .fixes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .fix {
+        font-size: 12px;
+        line-height: 1.35;
+        border: 1px solid var(--c);
+        color: var(--c);
+        background: #fff;
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-weight: 600;
+      }
+      .fix.dec {
+        --c: var(--dec);
+        border-style: dashed;
+      }
+
+      /* Plan section */
+      .plan {
+        max-width: 1100px;
+      }
+      .plan-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--b-line);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 16.5px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--b-muted);
+        font-size: 15px;
+      }
+      .card .k {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--b-faint);
+        margin-bottom: 4px;
+      }
+      .map {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border: 1px solid var(--b-line);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-top: 18px;
+        font-size: 15px;
+      }
+      .map th,
+      .map td {
+        text-align: left;
+        padding: 11px 16px;
+        border-bottom: 1px solid var(--b-line);
+        vertical-align: top;
+      }
+      .map th {
+        font-size: 12px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--b-faint);
+        background: #fafbfc;
+      }
+      .map td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .map .muted {
+        color: var(--b-muted);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 22px;
+        margin-top: 18px;
+        font-size: 14px;
+        color: var(--b-muted);
+        align-items: center;
+      }
+      .stats {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .stat {
+        background: #fff;
+        border: 1px solid var(--b-line);
+        border-radius: 14px;
+        padding: 14px 18px;
+        min-width: 170px;
+      }
+      .stat b {
+        display: block;
+        font-size: 30px;
+        line-height: 1.1;
+      }
+      .stat span {
+        font-size: 14px;
+        color: var(--b-muted);
+      }
+
+      /* ---------- The concept, inside each frame ---------- */
+      .frame {
+        --ink: #14213d;
+        --ink-muted: #4b5567;
+        --action: #1f3f7f;
+        --action-hover: #183265;
+        --tint: #eaf0f9;
+        --surface: #f4f6f9;
+        --ground: #fff;
+        --line: #e3e7ee;
+        --line-strong: #7a8598;
+        --danger: #b42318;
+        --danger-tint: #fdecea;
+        --success: #1f7a4d;
+        --success-tint: #e8f5ee;
+        --warning: #8a5a00;
+        --warning-tint: #fff4db;
+        background: var(--ground);
+        color: var(--ink);
+        font:
+          16px/1.5 "Hanken Grotesk",
+          system-ui,
+          sans-serif;
+        border-radius: 28px;
+        border: 10px solid #1d222b;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(16, 24, 40, 0.16);
+        container-type: inline-size;
+        position: relative;
+      }
+      .desktop .frame {
+        border-radius: 10px;
+        border-width: 1px;
+        border-color: #cfd4dc;
+      }
+      .desktop .frame-inner {
+        zoom: 0.5;
+        width: 1240px;
+      }
+      .frame-inner {
+        width: 370px;
+      }
+      .frame :focus-visible {
+        outline: 3px solid var(--action);
+        outline-offset: 2px;
+      }
+      .frame a {
+        color: var(--action);
+        text-underline-offset: 3px;
+      }
+      .frame a.btn {
+        color: #fff;
+      }
+      .frame a.btn.sec {
+        color: var(--action);
+      }
+      .bar-status {
+        height: 26px;
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 20px 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .desktop .bar-status {
+        display: none;
+      }
+      .hdr {
+        height: 56px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px;
+      }
+      .hdr .sq {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        background: var(--action);
+        flex: none;
+      }
+      .hdr .nm {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .hdr .un {
+        font-size: 13px;
+        color: var(--ink-muted);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0 7px;
+        white-space: nowrap;
+      }
+      .main {
+        padding: 28px 20px 32px;
+      }
+      .col {
+        margin: 0 auto;
+        max-width: 26rem;
+      }
+      .col.wide {
+        max-width: 40rem;
+      }
+      .col.xwide {
+        max-width: 64rem;
+      }
+      .desktop .hdr {
+        height: 64px;
+        padding: 0 40px;
+      }
+      .desktop .main {
+        padding: 64px 40px 72px;
+      }
+      h1.t {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        margin: 0;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+      .c h1.t,
+      .center {
+        text-align: center;
+      }
+      .lede {
+        margin: 8px 0 0;
+        color: var(--ink-muted);
+      }
+      .quiet {
+        margin: 14px 0 0;
+        color: var(--ink-muted);
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        text-align: center;
+      }
+      .eyebrow {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        margin-bottom: 4px;
+      }
+      .back {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font-size: 0.875rem;
+        margin-bottom: 18px;
+      }
+      form {
+        margin: 0;
+      }
+      .fld {
+        margin-top: 18px;
+      }
+      .lab {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        margin-bottom: 6px;
+      }
+      .lab a {
+        font-weight: 500;
+        font-size: 0.875rem;
+      }
+      .lab .opt {
+        font-weight: 400;
+        color: var(--ink-muted);
+      }
+      .hint {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--ink-muted);
+        margin: -2px 0 6px;
+      }
+      .inp {
+        width: 100%;
+        height: 48px;
+        border: 1.5px solid var(--line-strong);
+        border-radius: 6px;
+        padding: 0 14px;
+        font: inherit;
+        color: var(--ink);
+        background: #fff;
+      }
+      .inp:focus {
+        outline: 3px solid var(--action);
+        outline-offset: 1px;
+        border-color: var(--action);
+      }
+      .inp[readonly] {
+        background: var(--surface);
+        color: var(--ink-muted);
+      }
+      .inp.err {
+        border-color: var(--danger);
+      }
+      .with-btn {
+        position: relative;
+      }
+      .with-btn .inp {
+        padding-right: 72px;
+      }
+      .with-btn button {
+        position: absolute;
+        right: 6px;
+        top: 6px;
+        height: 36px;
+        border: 0;
+        background: none;
+        color: var(--action);
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.875rem;
+        padding: 0 10px;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      .prefix {
+        display: flex;
+      }
+      .prefix span {
+        height: 48px;
+        display: grid;
+        place-items: center;
+        padding: 0 12px;
+        border: 1.5px solid var(--line-strong);
+        border-right: 0;
+        border-radius: 6px 0 0 6px;
+        background: var(--surface);
+        font-weight: 600;
+      }
+      .prefix .inp {
+        border-radius: 0 6px 6px 0;
+      }
+      .dob {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1.2fr;
+        gap: 10px;
+      }
+      .dob label {
+        display: block;
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+        margin-bottom: 4px;
+      }
+      select.inp {
+        appearance: none;
+        background: #fff
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314213d' stroke-width='1.6'/%3E%3C/svg%3E")
+          no-repeat right 12px center;
+        padding-right: 32px;
+      }
+      .two {
+        display: grid;
+        gap: 0 14px;
+      }
+      .desktop .two {
+        grid-template-columns: 1fr 1fr;
+      }
+      .btn {
+        display: flex;
+        width: 100%;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 6px;
+        background: var(--action);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        margin-top: 24px;
+      }
+      .btn:hover {
+        background: var(--action-hover);
+      }
+      .btn.sec {
+        background: #fff;
+        color: var(--action);
+        border: 1.5px solid var(--action);
+      }
+      .btn[disabled] {
+        background: #b8c2d3;
+        cursor: default;
+      }
+      .links {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 0.9375rem;
+      }
+      .divide {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        text-align: center;
+      }
+      .err-msg {
+        display: flex;
+        gap: 8px;
+        color: var(--danger);
+        font-size: 0.9375rem;
+        margin-top: 8px;
+        line-height: 1.4;
+      }
+      .err-msg svg {
+        flex: none;
+        margin-top: 2px;
+      }
+      .alert {
+        background: var(--danger-tint);
+        border-left: 4px solid var(--danger);
+        border-radius: 0 6px 6px 0;
+        padding: 12px 14px;
+        margin-top: 20px;
+        font-size: 0.9375rem;
+      }
+      .alert b {
+        display: block;
+      }
+      .note {
+        background: var(--tint);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.9375rem;
+        margin-top: 20px;
+      }
+      .note.ok {
+        background: var(--success-tint);
+      }
+      .choice {
+        display: block;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 14px 14px 46px;
+        margin-top: 10px;
+        cursor: pointer;
+        position: relative;
+      }
+      .choice input {
+        position: absolute;
+        left: 16px;
+        top: 17px;
+        width: 18px;
+        height: 18px;
+        accent-color: var(--action);
+        margin: 0;
+      }
+      .choice b {
+        display: block;
+      }
+      .choice span {
+        color: var(--ink-muted);
+        font-size: 0.9375rem;
+      }
+      .choice:has(input:checked) {
+        border-color: var(--action);
+        background: var(--tint);
+      }
+      .choice:has(input:focus-visible) {
+        outline: 3px solid var(--action);
+        outline-offset: 2px;
+      }
+      .ico {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--tint);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 16px;
+        color: var(--action);
+      }
+      .steps-mini {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.9375rem;
+      }
+      .steps-mini li {
+        padding: 6px 0 6px 18px;
+        position: relative;
+      }
+      .steps-mini li::before {
+        content: "•";
+        color: var(--action);
+        font-weight: 700;
+        position: absolute;
+        left: 2px;
+      }
+      .rules {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+        font-size: 0.9375rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 10px;
+      }
+      .rules li {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        color: var(--ink-muted);
+      }
+      .rules li::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.5px solid var(--line-strong);
+        flex: none;
+      }
+      .rules li.ok {
+        color: var(--success);
+      }
+      .rules li.ok::before {
+        border-color: var(--success);
+        background: var(--success)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M1 4l3 3 5-6' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E")
+          no-repeat center;
+      }
+      .ways {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+      }
+      .desktop .ways {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .way {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+      }
+      .way h2 {
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+        margin: 0;
+      }
+      .way .for {
+        color: var(--ink-muted);
+        margin: 4px 0 0;
+        font-size: 0.9375rem;
+      }
+      .way .need {
+        font-size: 0.875rem;
+        font-weight: 700;
+        margin: 14px 0 4px;
+      }
+      .way ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.9375rem;
+      }
+      .way li {
+        margin: 2px 0;
+      }
+      .way .time {
+        margin: 12px 0 16px;
+        font-size: 0.9375rem;
+      }
+      .way .btn {
+        margin-top: auto;
+      }
+      .way .badge {
+        align-self: flex-start;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--success);
+        background: var(--success-tint);
+        border-radius: 999px;
+        padding: 2px 9px;
+        margin-bottom: 8px;
+      }
+      .checklist {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+      .checklist li {
+        border-bottom: 1px solid var(--line);
+      }
+      .checklist label {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 12px;
+        padding: 14px 0;
+        cursor: pointer;
+      }
+      .checklist input {
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+        accent-color: var(--action);
+      }
+      .checklist b {
+        display: block;
+      }
+      .checklist span {
+        color: var(--ink-muted);
+        font-size: 0.9375rem;
+      }
+      details.ids {
+        margin-top: 6px;
+        font-size: 0.9375rem;
+      }
+      details.ids summary {
+        color: var(--action);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      details.ids ul {
+        columns: 2;
+        margin: 8px 0 0;
+        padding-left: 18px;
+        color: var(--ink-muted);
+        font-size: 0.875rem;
+      }
+      .prog {
+        margin-bottom: 22px;
+      }
+      .prog .bars {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 4px;
+      }
+      .prog .bars i {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--line);
+      }
+      .prog .bars i.on {
+        background: var(--action);
+      }
+      .prog .lbl {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.875rem;
+        margin-top: 8px;
+        color: var(--ink-muted);
+      }
+      .prog .lbl b {
+        color: var(--ink);
+      }
+      .otp {
+        letter-spacing: 0.5em;
+        font-size: 1.5rem;
+        text-align: center;
+        font-weight: 600;
+        height: 60px;
+      }
+      .sticky {
+        position: sticky;
+        bottom: 0;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        padding: 12px 20px 16px;
+        margin: 24px -20px -32px;
+      }
+      .sticky .btn {
+        margin-top: 0;
+      }
+      .desktop .sticky {
+        position: static;
+        border: 0;
+        padding: 0;
+        margin: 24px 0 0;
+      }
+      .ftr {
+        border-top: 1px solid var(--line);
+        padding: 18px 20px 22px;
+        font-size: 0.875rem;
+        line-height: 1.4rem;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+      .ftr b {
+        color: var(--ink);
+      }
+      .ftr p {
+        margin: 0 0 4px;
+      }
+      .tbc {
+        border-bottom: 2px dashed #d39b2a;
+        background: #fff6e2;
+        padding: 0 2px;
+        cursor: help;
+      }
+      .demo-line {
+        margin: 10px 0 0;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="ttl">
+        Account pages: proposed design<small
+          >Virtual Pag-IBIG concept · from the UX review, 2026-12-04</small
+        >
+      </div>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#plan">Plan</a><a href="#login">Log in</a><a href="#help">Trouble logging in</a
+        ><a href="#create">Create account</a>
+      </nav>
+      <div class="seg" role="group" aria-label="Screen size">
+        <button aria-pressed="true" data-view="phone">Phone</button
+        ><button aria-pressed="false" data-view="desktop">Desktop</button>
+      </div>
+    </header>
+
+    <!-- ================= PLAN ================= -->
+    <section class="flow plan" id="plan">
+      <div class="flow-head">
+        <h2>The plan</h2>
+        <p>
+          Every account task gets one calm screen at a time: one goal, visible labels, one button
+          that says what it does, and a clear next step. Phones come first, the keyboard works
+          everywhere, and help is on every page. The three help pages become one, and the six-slide
+          carousels become a plain checklist. Copy stays in English, as you decided.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>screens: 2 updated, 8 new</span></div>
+        <div class="stat">
+          <b style="color: var(--s4)" id="nCat"></b><span>catastrophic findings fixed</span>
+        </div>
+        <div class="stat">
+          <b style="color: var(--s3)" id="nMaj"></b><span>major findings fixed</span>
+        </div>
+        <div class="stat">
+          <b style="color: var(--s2)" id="nMin"></b><span>minor findings fixed</span>
+        </div>
+        <div class="stat"><b>3 → 1</b><span>help pages</span></div>
+        <div class="stat"><b>16 → 1</b><span>slides become one checklist</span></div>
+      </div>
+      <div class="plan-grid">
+        <div class="card">
+          <div class="k">1 · One goal per screen</div>
+          <h3>One task, one button</h3>
+          <p>
+            No Cancel beside the main button, no Create Account above the log in form. Secondary
+            routes are quiet links under it.
+          </p>
+        </div>
+        <div class="card">
+          <div class="k">2 · Labels stay</div>
+          <h3>Every field has a visible label</h3>
+          <p>
+            No placeholder-only fields. Hints sit under the label (&ldquo;12 digits; spaces and
+            dashes are fine&rdquo;), so they never vanish while typing.
+          </p>
+        </div>
+        <div class="card">
+          <div class="k">3 · Say what happens</div>
+          <h3>Buttons name the result</h3>
+          <p>
+            &ldquo;Email me a temporary password&rdquo;, not &ldquo;VERIFY&rdquo;. After every send
+            there&rsquo;s a confirmation: where it went, how long it takes, and when you can resend.
+          </p>
+        </div>
+        <div class="card">
+          <div class="k">4 · Phone first</div>
+          <h3>Built for one thumb</h3>
+          <p>
+            The right keyboard for each field (email, numbers, one-time code), the button stays
+            above the keyboard, and nothing important sits in a photo.
+          </p>
+        </div>
+        <div class="card">
+          <div class="k">5 · Keyboard first</div>
+          <h3>Real links and buttons</h3>
+          <p>
+            Tab goes Email, Password, Log in. Every control is a real link or button with a 3px
+            focus ring from the concept&rsquo;s tokens.
+          </p>
+        </div>
+        <div class="card">
+          <div class="k">6 · Text, not pictures</div>
+          <h3>Requirements as a checklist</h3>
+          <p>
+            What to prepare is real text people can read, zoom, translate and tick off, with the
+            accepted IDs listed, not a picture of a list.
+          </p>
+        </div>
+      </div>
+      <table class="map">
+        <thead>
+          <tr>
+            <th>Screen</th>
+            <th>Status</th>
+            <th>Replaces on the real site</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 · Log in</td>
+            <td>Update to the built page</td>
+            <td class="muted">The pop-up and the log in page</td>
+          </tr>
+          <tr>
+            <td>2 · Log in, wrong password</td>
+            <td>New state</td>
+            <td class="muted">Nothing (the real site doesn&rsquo;t explain locking)</td>
+          </tr>
+          <tr>
+            <td>3 · Trouble logging in?</td>
+            <td>New</td>
+            <td class="muted">
+              The links to Forgot password, First Time Log In and Unlock Account
+            </td>
+          </tr>
+          <tr>
+            <td>4 · Reset your password</td>
+            <td>New</td>
+            <td class="muted">Forgot password page</td>
+          </tr>
+          <tr>
+            <td>5 · Check your email</td>
+            <td>New</td>
+            <td class="muted">Nothing (no confirmation today)</td>
+          </tr>
+          <tr>
+            <td>6 · Set your password</td>
+            <td>New</td>
+            <td class="muted">First Time Log In page</td>
+          </tr>
+          <tr>
+            <td>7 · Create your account</td>
+            <td>Update to the built page</td>
+            <td class="muted">The chooser with three &ldquo;Click here&rdquo; cards</td>
+          </tr>
+          <tr>
+            <td>8 · Have these ready</td>
+            <td>New</td>
+            <td class="muted">The 4 and 6-slide carousels (16 slides)</td>
+          </tr>
+          <tr>
+            <td>9 · Step 1 of 6: Your details</td>
+            <td>New</td>
+            <td class="muted">The first form of each path</td>
+          </tr>
+          <tr>
+            <td>10 · Step 2 of 6: Verify your phone</td>
+            <td>New</td>
+            <td class="muted">The code step</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="legend">
+        <span>Under each screen, the findings it fixes:</span>
+        <span class="fix" style="--c: var(--s4)">Catastrophic</span
+        ><span class="fix" style="--c: var(--s3)">Major</span
+        ><span class="fix" style="--c: var(--s2)">Minor</span
+        ><span class="fix dec">Your decision</span>
+        <span
+          ><span class="tbc">Like this</span> = a fact to confirm with Pag-IBIG before the copy can
+          promise it</span
+        >
+      </div>
+    </section>
+
+    <!-- ================= LOG IN ================= -->
+    <section class="flow" id="login">
+      <div class="flow-head">
+        <h2>Log in</h2>
+        <p>
+          The page you already have on the <code>auth-layout</code> branch, tightened: one way into
+          help, the right phone keyboard, a Show button, and an error that says what to do before
+          the account locks.
+        </p>
+      </div>
+      <div class="row">
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 1</div>
+            <h3>Log in <span class="st upd">UPDATED</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main c">
+                <div class="col">
+                  <h1 class="t">Log in</h1>
+                  <p class="lede center">See your savings, loans and contributions.</p>
+                  <p class="demo-line">
+                    Demo only: use made-up details. Nothing you type here is sent anywhere.
+                  </p>
+                  <form onsubmit="return false;">
+                    <div class="fld">
+                      <label class="lab" for="l-email">Email address</label
+                      ><input
+                        class="inp"
+                        id="l-email"
+                        type="email"
+                        inputmode="email"
+                        autocomplete="username"
+                        autocapitalize="off"
+                        spellcheck="false"
+                      />
+                    </div>
+                    <div class="fld">
+                      <div class="lab">
+                        <label for="l-pw">Password</label><a href="#help">Forgot password?</a>
+                      </div>
+                      <div class="with-btn">
+                        <input
+                          class="inp pw"
+                          id="l-pw"
+                          type="password"
+                          autocomplete="current-password"
+                        /><button type="button" class="show">Show</button>
+                      </div>
+                    </div>
+                    <button class="btn">Log in</button>
+                  </form>
+                  <p class="links">Trouble logging in? <a href="#help">Get help</a></p>
+                  <p class="divide">No account yet? <a href="#create">Create account</a></p>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="why">
+            <b>What changed from the built page</b>
+            <ul>
+              <li>
+                &ldquo;First time logging in · Unlock my account&rdquo; becomes one &ldquo;Get
+                help&rdquo; link to screen 3.
+              </li>
+              <li>Email opens the email keyboard with no auto-capitals; Password has Show.</li>
+              <li>A line under the title says what logging in is for.</li>
+            </ul>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s4)"
+              >Log In and Create Account can&rsquo;t be reached by keyboard</span
+            >
+            <span class="fix" style="--c: var(--s3)">Check the tab path to submit</span>
+            <span class="fix" style="--c: var(--s3)">Phone keyboard can fight email entry</span>
+            <span class="fix" style="--c: var(--s2)">Page leads with Create Account</span>
+            <span class="fix" style="--c: var(--s2)">Placeholders instead of labels</span>
+            <span class="fix" style="--c: var(--s2)"
+              >&ldquo;Cancel&rdquo; looks as important as &ldquo;Log In&rdquo;</span
+            >
+            <span class="fix" style="--c: var(--s2)">Help links block the path</span>
+            <span class="fix dec">Pop-up removed</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 2</div>
+            <h3>Log in, wrong password <span class="st new">NEW STATE</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main c">
+                <div class="col">
+                  <h1 class="t">Log in</h1>
+                  <p class="lede center">See your savings, loans and contributions.</p>
+                  <div class="alert" role="alert" style="text-align: left">
+                    <b>That email and password don&rsquo;t match.</b>You have
+                    <span class="tbc" title="Confirm the number of tries with Pag-IBIG"
+                      >2 more tries</span
+                    >
+                    before your account locks. <a href="#help">Reset your password</a> instead?
+                  </div>
+                  <form onsubmit="return false;" style="text-align: left">
+                    <div class="fld">
+                      <label class="lab" for="l2-email">Email address</label
+                      ><input
+                        class="inp"
+                        id="l2-email"
+                        type="email"
+                        value="juan.delacruz@gmail.com"
+                      />
+                    </div>
+                    <div class="fld">
+                      <div class="lab">
+                        <label for="l2-pw">Password</label><a href="#help">Forgot password?</a>
+                      </div>
+                      <div class="with-btn">
+                        <input
+                          class="inp err pw"
+                          id="l2-pw"
+                          type="password"
+                          aria-invalid="true"
+                          aria-describedby="l2-err"
+                        /><button type="button" class="show">Show</button>
+                      </div>
+                      <div class="err-msg" id="l2-err">
+                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                          <circle cx="8" cy="8" r="7" fill="currentColor" />
+                          <path
+                            d="M8 4v5M8 11.2v.3"
+                            stroke="#fff"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                          /></svg
+                        >Check your password and try again. Passwords are case-sensitive.
+                      </div>
+                    </div>
+                    <button class="btn">Log in</button>
+                  </form>
+                  <p class="links">Trouble logging in? <a href="#help">Get help</a></p>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="why">
+            <b>Why</b>
+            <ul>
+              <li>
+                The real site never says an account can lock, so &ldquo;Unlock account&rdquo; comes
+                as a surprise.
+              </li>
+              <li>The email stays filled in; only the password is cleared.</li>
+            </ul>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s3)">No reason, no next step (Unlock)</span>
+            <span class="fix" style="--c: var(--s2)">Offers the wrong recovery links</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TROUBLE LOGGING IN ================= -->
+    <section class="flow" id="help">
+      <div class="flow-head">
+        <h2>Trouble logging in</h2>
+        <p>
+          One entry point instead of three look-alike pages. People pick what&rsquo;s happening in
+          their own words, get one form that says what it will send, then a confirmation that says
+          what to expect. The email link brings them back to screen 6 with their email filled in.
+        </p>
+      </div>
+      <div class="row">
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 3</div>
+            <h3>Trouble logging in? <span class="st new">NEW</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main">
+                <div class="col">
+                  <a class="back" href="#login">← Back to log in</a>
+                  <h1 class="t">Trouble logging in?</h1>
+                  <p class="lede">
+                    Choose what&rsquo;s happening and we&rsquo;ll help you get back in.
+                  </p>
+                  <fieldset style="border: 0; padding: 0; margin: 14px 0 0">
+                    <legend class="sr" style="position: absolute; left: -9999px">
+                      What&rsquo;s happening?
+                    </legend>
+                    <label class="choice"
+                      ><input type="radio" name="tr" checked /><b>I forgot my password</b
+                      ><span>We&rsquo;ll email you a temporary password.</span></label
+                    >
+                    <label class="choice"
+                      ><input type="radio" name="tr" /><b>I have a temporary password</b
+                      ><span>Set your own password to finish setting up your account.</span></label
+                    >
+                    <label class="choice"
+                      ><input type="radio" name="tr" /><b>My account is locked</b
+                      ><span
+                        >This happens after too many wrong tries. We&rsquo;ll email you how to
+                        unlock it.</span
+                      ></label
+                    >
+                  </fieldset>
+                  <button class="btn">Continue</button>
+                  <div class="note">
+                    Can&rsquo;t open your email anymore? Call <a href="#">(02) 8724-4244</a> and
+                    we&rsquo;ll help you change it.
+                  </div>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s3)"
+              >Merge into one &ldquo;Trouble logging in?&rdquo; flow</span
+            >
+            <span class="fix" style="--c: var(--s2)">Same task, different words and buttons</span>
+            <span class="fix" style="--c: var(--s2)">Cross-links and layout differ per page</span>
+            <span class="fix" style="--c: var(--s2)">Escape links are tiny and incomplete</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 4</div>
+            <h3>Reset your password <span class="st new">NEW</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main">
+                <div class="col">
+                  <a class="back" href="#help">← Trouble logging in</a>
+                  <h1 class="t">Reset your password</h1>
+                  <p class="lede">
+                    Enter the email you use to log in. We&rsquo;ll send a temporary password to it.
+                  </p>
+                  <form onsubmit="return false;">
+                    <div class="fld">
+                      <label class="lab" for="r-email">Email address</label
+                      ><input
+                        class="inp"
+                        id="r-email"
+                        type="email"
+                        inputmode="email"
+                        autocomplete="username"
+                      />
+                    </div>
+                    <button class="btn">Email me a temporary password</button>
+                  </form>
+                  <p class="links">Remembered it? <a href="#login">Back to log in</a></p>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="why">
+            <b>Same shape for the other two choices</b>
+            <ul>
+              <li>Temporary password → straight to screen 6.</li>
+              <li>Account locked → &ldquo;Email me an unlock link&rdquo;, then screen 5.</li>
+            </ul>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s2)"
+              >&ldquo;VERIFY&rdquo; does not say what it does</span
+            >
+            <span class="fix" style="--c: var(--s2)">Placeholder used as the only label</span>
+            <span class="fix" style="--c: var(--s2)"
+              >Placeholder label and vague button (Unlock)</span
+            >
+          </div>
+        </div>
+        <span class="arrow">→</span>
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 5</div>
+            <h3>Check your email <span class="st new">NEW</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main c">
+                <div class="col">
+                  <div class="ico">
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="M3.5 6.5l8.5 6.5 8.5-6.5" />
+                    </svg>
+                  </div>
+                  <h1 class="t">Check your email</h1>
+                  <p class="lede center">
+                    We sent a temporary password to
+                    <b style="color: var(--ink)">j&bull;&bull;&bull;&bull;&bull;@gmail.com</b>.
+                  </p>
+                  <ul class="steps-mini" style="text-align: left">
+                    <li>
+                      It can take up to
+                      <span class="tbc" title="Confirm typical delivery time">5 minutes</span> to
+                      arrive.
+                    </li>
+                    <li>Not there? Check your spam or promotions folder.</li>
+                    <li>
+                      The temporary password works for
+                      <span class="tbc" title="Confirm how long it lasts">24 hours</span>.
+                    </li>
+                  </ul>
+                  <a class="btn" href="#help">I have it, set my password</a>
+                  <p class="links">
+                    Didn&rsquo;t get it?
+                    <button class="resend" style="all: unset; color: var(--ink-muted)" disabled>
+                      Send again in <span class="cd">0:45</span>
+                    </button>
+                  </p>
+                  <p class="links" style="margin-top: 6px"><a href="#login">Back to log in</a></p>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s3)"
+              >No confirmation or wait guidance anywhere</span
+            >
+            <span class="fix" style="--c: var(--s3)">No word on what happens next</span>
+            <span class="fix" style="--c: var(--s2)">Resend link hidden below the button</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 6</div>
+            <h3>Set your password <span class="st new">NEW</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main">
+                <div class="col">
+                  <h1 class="t">Set your password</h1>
+                  <p class="lede">
+                    Use the temporary password from your email, then choose your own. You&rsquo;ll
+                    use it every time you log in.
+                  </p>
+                  <form onsubmit="return false;">
+                    <div class="fld">
+                      <label class="lab" for="s-email">Email address</label
+                      ><input
+                        class="inp"
+                        id="s-email"
+                        type="email"
+                        value="juan.delacruz@gmail.com"
+                        readonly
+                      />
+                    </div>
+                    <div class="fld">
+                      <label class="lab" for="s-tmp">Temporary password</label>
+                      <p class="hint">From the email we sent you</p>
+                      <input
+                        class="inp"
+                        id="s-tmp"
+                        type="text"
+                        autocomplete="one-time-code"
+                        spellcheck="false"
+                      />
+                    </div>
+                    <div class="fld">
+                      <label class="lab" for="s-new">New password</label>
+                      <div class="with-btn">
+                        <input
+                          class="inp pw"
+                          id="s-new"
+                          type="password"
+                          autocomplete="new-password"
+                          aria-describedby="s-rules"
+                        /><button type="button" class="show">Show</button>
+                      </div>
+                      <ul class="rules" id="s-rules">
+                        <li data-r="len">8 or more characters</li>
+                        <li data-r="up">A capital letter</li>
+                        <li data-r="low">A small letter</li>
+                        <li data-r="num">A number</li>
+                      </ul>
+                    </div>
+                    <button class="btn">Set password and log in</button>
+                  </form>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="why">
+            <b>Try it</b>
+            <ul>
+              <li>
+                Type in New password: the checklist ticks as you go. There&rsquo;s no Confirm field;
+                Show replaces it.
+              </li>
+            </ul>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s3)">Never explains the temporary password</span>
+            <span class="fix" style="--c: var(--s3)">Return from email without starting over</span>
+            <span class="fix" style="--c: var(--s2)">Four fields with placeholder-only labels</span>
+            <span class="fix" style="--c: var(--s2)">No way to see what you typed</span>
+            <span class="fix" style="--c: var(--s2)">Tie password rules to the field</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CREATE ACCOUNT ================= -->
+    <section class="flow" id="create">
+      <div class="flow-head">
+        <h2>Create account</h2>
+        <p>
+          The chooser says who each way is for, what you&rsquo;ll need and how long it takes, so
+          people pick the right one first time. A checklist replaces the slide carousels, and the
+          form shows every step ahead, keeps labels visible and saves progress so switching to the
+          messages app for the code is safe.
+        </p>
+      </div>
+      <div class="row">
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 7</div>
+            <h3>Create your account <span class="st upd">UPDATED</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main">
+                <div class="col xwide">
+                  <h1 class="t center">Create your account</h1>
+                  <p class="lede center">Choose the way that fits you.</p>
+                  <div class="note" style="max-width: 40rem; margin-left: auto; margin-right: auto">
+                    All three ways need your <b>12-digit Pag-IBIG MID number</b>.
+                    <a href="#">Don&rsquo;t know it?</a>
+                  </div>
+                  <div class="ways">
+                    <div class="way">
+                      <span class="badge">Fastest</span>
+                      <h2>I have a Loyalty Card Plus</h2>
+                      <p class="for">Use the card to prove it&rsquo;s you.</p>
+                      <div class="need">You&rsquo;ll need</div>
+                      <ul>
+                        <li>Your Loyalty Card Plus</li>
+                        <li>A mobile number that gets texts</li>
+                        <li>An email address</li>
+                      </ul>
+                      <div class="time">
+                        ⏱ About <span class="tbc" title="Confirm">5 minutes</span>, ready right away
+                      </div>
+                      <a class="btn" href="#create">Start with my card</a>
+                    </div>
+                    <div class="way">
+                      <h2>I don&rsquo;t have the card</h2>
+                      <p class="for">Prove it&rsquo;s you with your IDs and a selfie.</p>
+                      <div class="need">You&rsquo;ll need</div>
+                      <ul>
+                        <li>
+                          <span class="tbc" title="Two IDs, or a passport only? The slides disagree"
+                            >2 valid IDs</span
+                          >
+                        </li>
+                        <li>A selfie holding your IDs</li>
+                        <li>A mobile number and an email</li>
+                      </ul>
+                      <div class="time">
+                        ⏱ About <span class="tbc" title="Confirm">15 minutes</span>, then
+                        <span class="tbc" title="Confirm review time">a few working days</span> for
+                        review
+                      </div>
+                      <a class="btn" href="#create">Start online</a>
+                    </div>
+                    <div class="way">
+                      <h2>I work overseas (OFW)</h2>
+                      <p class="for">The same as online, from abroad.</p>
+                      <div class="need">You&rsquo;ll need</div>
+                      <ul>
+                        <li>The same as &ldquo;I don&rsquo;t have the card&rdquo;</li>
+                        <li>Your country of work</li>
+                        <li>
+                          <span class="tbc" title="Can an overseas number get the code?"
+                            >A mobile number that gets texts abroad</span
+                          >
+                        </li>
+                      </ul>
+                      <div class="time">
+                        ⏱ About <span class="tbc" title="Confirm">15 minutes</span>, then review
+                      </div>
+                      <a class="btn" href="#create">Start as an OFW</a>
+                    </div>
+                  </div>
+                  <p class="links">Already have an account? <a href="#login">Log in</a></p>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s4)"
+              >Buttons unreachable by keyboard or screen reader</span
+            >
+            <span class="fix" style="--c: var(--s3)">Cards hide what you need and how long</span>
+            <span class="fix" style="--c: var(--s3)"
+              >Card titles don&rsquo;t say who each is for</span
+            >
+            <span class="fix" style="--c: var(--s3)">Photos compete with the first tap</span>
+            <span class="fix" style="--c: var(--s2)"
+              >Three identical &ldquo;Click here&rdquo; buttons</span
+            >
+            <span class="fix" style="--c: var(--s2)">Say the shared requirement once</span>
+            <span class="fix" style="--c: var(--s2)">Members can&rsquo;t compare paths</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 8</div>
+            <h3>Have these ready <span class="st new">NEW</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main">
+                <div class="col wide">
+                  <a class="back" href="#create">← Ways to create an account</a>
+                  <div class="eyebrow">I don&rsquo;t have the card</div>
+                  <h1 class="t">Have these ready</h1>
+                  <p class="lede">
+                    It takes about <span class="tbc">15 minutes</span>. We save your progress on
+                    this device, so you can stop and come back.
+                  </p>
+                  <ul class="checklist">
+                    <li>
+                      <label
+                        ><input type="checkbox" />
+                        <div>
+                          <b>Your Pag-IBIG MID number</b
+                          ><span>12 digits, starts with 1. <a href="#">Find my MID</a></span>
+                        </div></label
+                      >
+                    </li>
+                    <li>
+                      <label
+                        ><input type="checkbox" />
+                        <div>
+                          <b>A mobile number that gets texts</b
+                          ><span>We&rsquo;ll text you a 6-digit code.</span>
+                        </div></label
+                      >
+                    </li>
+                    <li>
+                      <label
+                        ><input type="checkbox" />
+                        <div>
+                          <b>An email address you can open now</b
+                          ><span>Your log in and temporary password go here.</span>
+                        </div></label
+                      >
+                    </li>
+                    <li>
+                      <label
+                        ><input type="checkbox" />
+                        <div>
+                          <b
+                            ><span class="tbc" title="Two IDs, or a passport only?"
+                              >2 valid IDs</span
+                            ></b
+                          ><span>Clear photos with all four corners showing.</span>
+                          <details class="ids">
+                            <summary>See the 21 accepted IDs</summary>
+                            <ul>
+                              <li>Passport</li>
+                              <li>Driver&rsquo;s license</li>
+                              <li>UMID</li>
+                              <li>PhilSys ID</li>
+                              <li>SSS ID</li>
+                              <li>PRC ID</li>
+                              <li>Postal ID</li>
+                              <li>Voter&rsquo;s ID</li>
+                              <li>…and 13 more</li>
+                            </ul>
+                          </details>
+                        </div></label
+                      >
+                    </li>
+                    <li>
+                      <label
+                        ><input type="checkbox" />
+                        <div>
+                          <b>A selfie holding your IDs</b
+                          ><span>Face and both IDs clearly visible, in good light.</span>
+                        </div></label
+                      >
+                    </li>
+                  </ul>
+                  <div class="note">
+                    <b>6 steps:</b> your details · verify your phone · email and password · upload
+                    IDs · selfie · wait for the SMS that says you&rsquo;re in.
+                  </div>
+                  <a class="btn" href="#create">I have these, start</a>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="why">
+            <b>Replaces 16 slides</b>
+            <ul>
+              <li>
+                Real text: screen readers, zoom and browser translation all work. Ticking is
+                optional; it just helps.
+              </li>
+            </ul>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s4)">Every instruction is a picture of text</span>
+            <span class="fix" style="--c: var(--s3)">Replace the carousel with a checklist</span>
+            <span class="fix" style="--c: var(--s3)"
+              >Instructions are locked inside the picture</span
+            >
+            <span class="fix" style="--c: var(--s3)">21-ID list as tiny text in an image</span>
+            <span class="fix" style="--c: var(--s3)">Carousel actions can leave the viewport</span>
+            <span class="fix" style="--c: var(--s3)">Key rule hidden in tiny captions</span>
+            <span class="fix" style="--c: var(--s3)"
+              >&ldquo;Two IDs&rdquo; contradicts &ldquo;passport only&rdquo; (to confirm)</span
+            >
+            <span class="fix" style="--c: var(--s2)"
+              >OFW slides are a copy (one checklist per path)</span
+            >
+          </div>
+        </div>
+        <span class="arrow">→</span>
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 9</div>
+            <h3>Step 1 of 6: Your details <span class="st new">NEW</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main">
+                <div class="col wide">
+                  <div class="prog" aria-label="Step 1 of 6">
+                    <div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="lbl">
+                      <span><b>Step 1 of 6:</b> Your details</span
+                      ><span>Next: verify your phone</span>
+                    </div>
+                  </div>
+                  <h1 class="t">Your details</h1>
+                  <p class="lede">Type them exactly as they are on your Pag-IBIG record.</p>
+                  <form onsubmit="return false;">
+                    <div class="fld">
+                      <label class="lab" for="d-mid">Pag-IBIG MID number</label>
+                      <p class="hint">12 digits. Spaces and dashes are fine.</p>
+                      <input
+                        class="inp"
+                        id="d-mid"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        value="1234-5678-9101"
+                      />
+                    </div>
+                    <div class="two">
+                      <div class="fld">
+                        <label class="lab" for="d-last">Last name</label
+                        ><input class="inp" id="d-last" autocomplete="family-name" />
+                      </div>
+                      <div class="fld">
+                        <label class="lab" for="d-first">First name</label
+                        ><input class="inp" id="d-first" autocomplete="given-name" />
+                      </div>
+                      <div class="fld">
+                        <label class="lab" for="d-mid2"
+                          >Middle name <span class="opt">(optional)</span></label
+                        ><input class="inp" id="d-mid2" autocomplete="additional-name" />
+                      </div>
+                      <div class="fld">
+                        <label class="lab" for="d-suf"
+                          >Suffix <span class="opt">(optional)</span></label
+                        >
+                        <p class="hint" style="display: none"></p>
+                        <input class="inp" id="d-suf" placeholder="" aria-describedby="d-suf-h" />
+                        <p class="hint" id="d-suf-h" style="margin: 6px 0 0">
+                          Like Jr., Sr. or III
+                        </p>
+                      </div>
+                    </div>
+                    <fieldset
+                      class="fld"
+                      style="border: 0; padding: 0; margin-left: 0; margin-right: 0"
+                    >
+                      <legend class="lab" style="padding: 0">Date of birth</legend>
+                      <div class="dob">
+                        <div>
+                          <label for="d-m">Month</label
+                          ><select class="inp" id="d-m" autocomplete="bday-month">
+                            <option>Month</option>
+                            <option>January</option>
+                            <option>February</option>
+                            <option>March</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label for="d-d">Day</label
+                          ><input
+                            class="inp"
+                            id="d-d"
+                            inputmode="numeric"
+                            autocomplete="bday-day"
+                            maxlength="2"
+                          />
+                        </div>
+                        <div>
+                          <label for="d-y">Year</label
+                          ><input
+                            class="inp"
+                            id="d-y"
+                            inputmode="numeric"
+                            autocomplete="bday-year"
+                            maxlength="4"
+                          />
+                        </div>
+                      </div>
+                    </fieldset>
+                    <div class="fld">
+                      <label class="lab" for="d-phone">Philippine mobile number</label>
+                      <p class="hint" id="d-phone-h">We&rsquo;ll text a 6-digit code to it.</p>
+                      <div class="prefix">
+                        <span>+63</span
+                        ><input
+                          class="inp"
+                          id="d-phone"
+                          type="tel"
+                          inputmode="tel"
+                          autocomplete="tel-national"
+                          aria-describedby="d-phone-h"
+                          placeholder="917 123 4567"
+                        />
+                      </div>
+                    </div>
+                    <div class="sticky"><button class="btn">Continue</button></div>
+                  </form>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="why">
+            <b>Phone details</b>
+            <ul>
+              <li>
+                Continue sticks to the bottom of the screen above the keyboard; on desktop it sits
+                under the form.
+              </li>
+              <li>The MID accepts a copied number with dashes.</li>
+            </ul>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s3)">No sign of a 7-step journey</span>
+            <span class="fix" style="--c: var(--s3)">MID label vanishes, jargon unexplained</span>
+            <span class="fix" style="--c: var(--s3)">Name labels vanish as you type</span>
+            <span class="fix" style="--c: var(--s3)"
+              >&ldquo;+63&rdquo; prefix contradicts the example</span
+            >
+            <span class="fix" style="--c: var(--s3)"
+              >Keep Proceed reachable above the keyboard</span
+            >
+            <span class="fix" style="--c: var(--s3)">Accept a copied, formatted MID</span>
+            <span class="fix" style="--c: var(--s3)">Show the whole journey on page one</span>
+            <span class="fix" style="--c: var(--s2)"
+              >&ldquo;No middle name&rdquo; checkbox is cramped</span
+            >
+            <span class="fix" style="--c: var(--s2)">Birth date picker is slow</span>
+            <span class="fix" style="--c: var(--s2)">No guidance for names with suffixes</span>
+            <span class="fix" style="--c: var(--s2)"
+              >&ldquo;Proceed&rdquo; is vague and half width</span
+            >
+          </div>
+        </div>
+        <span class="arrow">→</span>
+        <div class="shot">
+          <div class="shot-cap">
+            <div class="n">Screen 10</div>
+            <h3>Step 2 of 6: Verify your phone <span class="st new">NEW</span></h3>
+          </div>
+          <div class="frame">
+            <div class="frame-inner">
+              <div class="bar-status"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="hdr">
+                <span class="sq"></span><span class="nm">Virtual Pag-IBIG</span
+                ><span class="un">Unofficial concept</span>
+              </div>
+              <div class="main">
+                <div class="col wide">
+                  <div class="prog" aria-label="Step 2 of 6">
+                    <div class="bars">
+                      <i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="lbl">
+                      <span><b>Step 2 of 6:</b> Verify your phone</span
+                      ><span>Next: email and password</span>
+                    </div>
+                  </div>
+                  <h1 class="t">Enter the code we texted you</h1>
+                  <p class="lede">
+                    We sent a 6-digit code to
+                    <b style="color: var(--ink)">+63 917 &bull;&bull;&bull; 4567</b>.
+                  </p>
+                  <form onsubmit="return false;">
+                    <div class="fld">
+                      <label class="lab" for="o-code">6-digit code</label
+                      ><input
+                        class="inp otp"
+                        id="o-code"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        maxlength="6"
+                      />
+                    </div>
+                    <div class="note ok">
+                      Your details are saved. It&rsquo;s safe to switch to your messages app and
+                      come back.
+                    </div>
+                    <div class="sticky"><button class="btn">Verify and continue</button></div>
+                  </form>
+                  <p class="links">
+                    Didn&rsquo;t get it?
+                    <button class="resend" style="all: unset; color: var(--ink-muted)" disabled>
+                      Send again in <span class="cd">0:38</span>
+                    </button>
+                  </p>
+                  <p class="links" style="margin-top: 6px">
+                    Wrong number? <a href="#create">Change it</a>
+                  </p>
+                </div>
+              </div>
+              <div class="ftr">
+                <p><b>Need help?</b> Call (02) 8724-4244 or email contactus@pagibigfund.gov.ph</p>
+                <p>Unofficial hobby concept. Not connected to Pag-IBIG Fund.</p>
+              </div>
+            </div>
+          </div>
+          <div class="why">
+            <b>Phone details</b>
+            <ul>
+              <li>
+                The code field offers the texted code above the keyboard, so there&rsquo;s nothing
+                to copy.
+              </li>
+            </ul>
+          </div>
+          <div class="fixes">
+            <span class="fix" style="--c: var(--s3)">OTP must survive switching to messages</span>
+            <span class="fix" style="--c: var(--s3)">Say where the PIN will be sent</span>
+            <span class="fix" style="--c: var(--s3)"
+              >Philippine number required (overseas option to confirm)</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Count the findings fixed, from the chips under the screens
+      const chips = [...document.querySelectorAll("section.flow:not(#plan) .fix:not(.dec)")];
+      const count = (sev) =>
+        new Set(
+          chips
+            .filter((c) => c.style.getPropertyValue("--c").includes(sev))
+            .map((c) => c.textContent),
+        ).size;
+      document.getElementById("nCat").textContent = count("s4");
+      document.getElementById("nMaj").textContent = count("s3");
+      document.getElementById("nMin").textContent = count("s2");
+      // Phone / desktop
+      document.querySelectorAll(".seg button").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll(".seg button")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+          document.body.classList.toggle("desktop", b.dataset.view === "desktop");
+        }),
+      );
+      // Show / hide password
+      document.querySelectorAll(".show").forEach((b) =>
+        b.addEventListener("click", () => {
+          const i = b.parentElement.querySelector("input");
+          const hidden = i.type === "password";
+          i.type = hidden ? "text" : "password";
+          b.textContent = hidden ? "Hide" : "Show";
+        }),
+      );
+      // Live password rules
+      const rules = {
+        len: (v) => v.length >= 8,
+        up: (v) => /[A-Z]/.test(v),
+        low: (v) => /[a-z]/.test(v),
+        num: (v) => /\d/.test(v),
+      };
+      document
+        .getElementById("s-new")
+        .addEventListener("input", (e) =>
+          document
+            .querySelectorAll("#s-rules li")
+            .forEach((li) => li.classList.toggle("ok", rules[li.dataset.r](e.target.value))),
+        );
+      // Resend countdowns
+      document.querySelectorAll(".resend").forEach((b) => {
+        const cd = b.querySelector(".cd");
+        let [m, s] = cd.textContent.split(":").map(Number);
+        let t = m * 60 + s;
+        const tick = setInterval(() => {
+          t--;
+          if (t <= 0) {
+            clearInterval(tick);
+            b.disabled = false;
+            b.style.color = "var(--action)";
+            b.style.textDecoration = "underline";
+            b.style.cursor = "pointer";
+            b.textContent = "Send it again";
+            return;
+          }
+          cd.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+        }, 1000);
+      });
+      // Current tab while scrolling
+      const tabs = [...document.querySelectorAll(".tabs a")];
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting)
+              tabs.forEach((a) =>
+                a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id),
+              );
+          }),
+        { rootMargin: "-40% 0px -55% 0px" },
+      );
+      document.querySelectorAll("section.flow").forEach((s) => io.observe(s));
+    </script>
+  </body>
+</html>
