@@ -119,3 +119,51 @@ it("stops the countdown when the page is left", async () => {
   expect(error).not.toHaveBeenCalled();
   expect(vi.getTimerCount()).toBe(0);
 });
+
+it("offers three ways back in, forgot password chosen first", () => {
+  renderDemo(demoPaths.troubleLoggingIn);
+  expect(h1().textContent).toBe("Trouble logging in?");
+  expect(
+    within(main()).getByText("Choose what's happening and we'll help you get back in."),
+  ).toBeTruthy();
+  const choices = [
+    ["I forgot my password", "We'll email you a temporary password."],
+    ["I have a temporary password", "Set your own password to finish setting up your account."],
+    [
+      "My account is locked",
+      "This happens after too many wrong tries. We'll email you how to unlock it.",
+    ],
+  ];
+  for (const [name, description] of choices) {
+    const radio = screen.getByRole("radio", { name });
+    expect(radio.getAttribute("aria-checked")).toBe(String(name === "I forgot my password"));
+    const describedBy = (radio.getAttribute("aria-describedby") ?? "")
+      .split(" ")
+      .map((id) => document.getElementById(id)?.textContent ?? "")
+      .join(" ");
+    expect(describedBy).toContain(description);
+  }
+  expect(hrefOf(screen.getByRole("link", { name: "← Back to log in" }))).toBe(demoPaths.logIn);
+});
+
+it.each([
+  ["I forgot my password", "Reset your password"],
+  ["My account is locked", "Unlock your account"],
+])("continues from %s to %s", async (choice, title) => {
+  renderDemo(demoPaths.troubleLoggingIn);
+  await userEvent.click(screen.getByRole("radio", { name: choice }));
+  await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+  expect(h1().textContent).toBe(title);
+});
+
+it.todo("continues from I have a temporary password to Set your password");
+
+it("offers the hotline if the email is lost", () => {
+  renderDemo(demoPaths.troubleLoggingIn);
+  expect(main().textContent).toContain(
+    "Can't open your email anymore? Call (02) 8724-4244 and we'll help you change it.",
+  );
+  expect(hrefOf(within(main()).getByRole("link", { name: "(02) 8724-4244" }))).toBe(
+    "tel:+63287244244",
+  );
+});

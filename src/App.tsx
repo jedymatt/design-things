@@ -9,6 +9,7 @@ import { DemoHome } from "./concepts/virtual-pagibig/demo/Home.tsx";
 import { LogIn } from "./concepts/virtual-pagibig/demo/LogIn.tsx";
 import { NotInDemo } from "./concepts/virtual-pagibig/demo/NotInDemo.tsx";
 import { ServiceMenu } from "./concepts/virtual-pagibig/demo/ServiceMenu.tsx";
+import { TroubleLoggingIn } from "./concepts/virtual-pagibig/demo/TroubleLoggingIn.tsx";
 import { UpdateRecords } from "./concepts/virtual-pagibig/demo/UpdateRecords.tsx";
 import { demoPaths } from "./concepts/virtual-pagibig/demo/paths.ts";
 import { Components } from "./concepts/virtual-pagibig/docs/Components.tsx";
@@ -34,6 +35,7 @@ export function AppRoutes() {
           <Route element={<AuthLayout />}>
             <Route path="log-in" element={<LogIn />} />
             <Route path="create-account" element={<CreateAccount />} />
+            <Route path="trouble-logging-in" element={<TroubleLoggingIn />} />
             <Route path="reset-password" element={<EmailRecovery kind="reset" />} />
             <Route path="unlock-account" element={<EmailRecovery kind="unlock" />} />
             <Route path="check-email" element={<CheckEmail />} />

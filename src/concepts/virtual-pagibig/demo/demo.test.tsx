@@ -241,6 +241,7 @@ it.each([
   demoPaths.resetPassword,
   demoPaths.unlockAccount,
   demoPaths.checkEmail,
+  demoPaths.troubleLoggingIn,
 ])("puts %s in the auth layout: only the logo up top, no photo, a slim footer", (path) => {
   renderDemo(path);
   const header = screen.getByRole("banner");
