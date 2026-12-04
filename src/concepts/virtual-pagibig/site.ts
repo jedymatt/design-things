@@ -5,10 +5,10 @@ import { demoPaths } from "./demo/paths.ts";
 export type NavLink = { label: string; href: string };
 export type LinkGroup = { title: string; links: NavLink[] };
 
-// FAQs and Contact us aren't built: they open the not-in-demo page.
+// Contact us isn't built: the real one leaves Virtual Pag-IBIG, so it opens the not-in-demo page.
 export const headerLinks: NavLink[] = [
   { label: "Pag-IBIG Fund website", href: "https://www.pagibigfund.gov.ph/" },
-  { label: "FAQs", href: demoPaths.notInDemo },
+  { label: "FAQs", href: demoPaths.faqs },
   { label: "Contact us", href: demoPaths.notInDemo },
 ];
 
@@ -22,7 +22,8 @@ export const contact = {
   email: "contactus@pagibigfund.gov.ph",
 };
 
-export const footerGroups: LinkGroup[] = [];
+// The header hides its links below 64rem, so the footer carries them on every width.
+export const footerGroups: LinkGroup[] = [{ title: "More", links: headerLinks }];
 
 // The panel's photo is free under the Pexels licence; credit is optional but given.
 export const heroPhotoCredit = {

@@ -6,5 +6,6 @@ export const demoPaths = {
   logIn: `${home}/log-in`,
   createAccount: `${home}/create-account`,
   updateRecords: `${home}/update-records`,
+  faqs: `${home}/faqs`,
   notInDemo: `${home}/not-in-demo`,
 };

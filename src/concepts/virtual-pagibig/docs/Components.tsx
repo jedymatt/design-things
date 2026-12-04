@@ -1,5 +1,11 @@
 import { CreditCard, FileText, HandCoins, House } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "../components/Accordion.tsx";
 import { Button } from "../components/Button.tsx";
 import { DISCLAIMER_STORAGE_KEY, Disclaimer } from "../components/Disclaimer.tsx";
 import { Link } from "../components/Link.tsx";
@@ -176,6 +182,27 @@ export function Components() {
               <option>Home address</option>
             </Select>
           </div>
+        </Example>
+
+        <Example title="Accordion">
+          <p className="max-w-[65ch] text-ink-muted">
+            Questions that fold open, on Base UI’s Accordion. Closed answers stay findable with the
+            browser’s find in page.
+          </p>
+          <Accordion multiple className="mt-4 max-w-[45rem]">
+            <AccordionItem>
+              <AccordionTrigger>What is Virtual Pag-IBIG?</AccordionTrigger>
+              <AccordionPanel>
+                The Virtual Pag-IBIG is Pag-IBIG Fund’s online service facility.
+              </AccordionPanel>
+            </AccordionItem>
+            <AccordionItem>
+              <AccordionTrigger>How can I access the Virtual Pag-IBIG?</AccordionTrigger>
+              <AccordionPanel>
+                Using just your smartphone or computer with internet connection.
+              </AccordionPanel>
+            </AccordionItem>
+          </Accordion>
         </Example>
 
         <Example title="Task list">

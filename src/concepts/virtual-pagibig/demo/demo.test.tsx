@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { AppRoutes } from "../../../App.tsx";
 import { DISCLAIMER_STORAGE_KEY } from "../components/Disclaimer.tsx";
+import { faqs } from "./faqs.ts";
 import { demoPaths } from "./paths.ts";
 import { servicePath, services } from "./services.ts";
 
@@ -84,14 +85,99 @@ it("shows the not-in-demo page for an unknown demo address", () => {
   );
 });
 
-it("links FAQs and Contact us in the header to the not-in-demo page", () => {
+it("opens the FAQs page from the header inside the app", async () => {
   renderDemo(demoPaths.home);
   const header = screen.getByRole("banner");
-  expect(hrefOf(within(header).getByRole("link", { name: "FAQs" }))).toBe(demoPaths.notInDemo);
+  const faqsLink = within(header).getByRole("link", { name: "FAQs" });
+  expect(hrefOf(faqsLink)).toBe("/virtual-pagibig/demo/faqs");
+  await userEvent.click(faqsLink);
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Frequently asked questions");
+});
+
+it("still links Contact us in the header to the not-in-demo page", () => {
+  renderDemo(demoPaths.home);
+  const header = screen.getByRole("banner");
   expect(hrefOf(within(header).getByRole("link", { name: "Contact us" }))).toBe(
     demoPaths.notInDemo,
   );
   expect(hrefOf(within(header).getByRole("link", { name: "Log in" }))).toBe(demoPaths.logIn);
+});
+
+it("links FAQs in the footer too, since the header hides its links on phones", () => {
+  renderDemo(demoPaths.home);
+  const footer = screen.getByRole("contentinfo");
+  expect(hrefOf(within(footer).getByRole("link", { name: "FAQs" }))).toBe(demoPaths.faqs);
+});
+
+it("copies the original answers word for word", async () => {
+  renderDemo(demoPaths.faqs);
+  await userEvent.click(screen.getByRole("button", { name: "What is Virtual Pag-IBIG?" }));
+  expect(
+    screen.getByText(
+      "The Virtual Pag-IBIG is Pag-IBIG Fund’s online service facility that allows you to safely and conveniently access Pag-IBIG Fund’s services anytime, anywhere using just your smartphone or computer with internet connection.",
+    ),
+  ).toBeTruthy();
+});
+
+it("makes the web addresses in the answers clickable", async () => {
+  renderDemo(demoPaths.faqs);
+  await userEvent.click(
+    screen.getByRole("button", { name: "How can I access the Virtual Pag-IBIG?" }),
+  );
+  expect(hrefOf(within(main()).getByRole("link", { name: "www.pagibigfund.gov.ph" }))).toBe(
+    "https://www.pagibigfund.gov.ph",
+  );
+  expect(
+    hrefOf(
+      within(main()).getByRole("link", { name: "www.pagibigfundservices.com/virtualpagibig/" }),
+    ),
+  ).toBe("https://www.pagibigfundservices.com/virtualpagibig/");
+  expect(screen.getByText(/to directly access Virtual Pag-IBIG\./)).toBeTruthy();
+});
+
+it("shows how-to answers as numbered steps with their details listed under each step", async () => {
+  renderDemo(demoPaths.faqs);
+  const question = "How do I create a Virtual Pag-IBIG account using my Loyalty Card Plus?";
+  await userEvent.click(screen.getByRole("button", { name: question }));
+  const steps = within(main()).getByRole("list", { name: "Steps" });
+  expect(steps.tagName).toBe("OL");
+  const firstStep = within(steps).getAllByRole("listitem")[0];
+  expect(within(firstStep).getByRole("list").tagName).toBe("UL");
+  expect(within(firstStep).getByText("Pag-IBIG Fund Membership ID (MID) Number")).toBeTruthy();
+});
+
+it("lists the ten questions in the original order, all closed, as level-2 headings", () => {
+  renderDemo(demoPaths.faqs);
+  const rows = within(main()).getAllByRole("button");
+  expect(rows.map((row) => row.textContent)).toEqual(faqs.map((faq) => faq.question));
+  expect(rows).toHaveLength(10);
+  for (const row of rows) expect(row.getAttribute("aria-expanded")).toBe("false");
+  expect(within(main()).getAllByRole("heading", { level: 2 })).toHaveLength(10);
+});
+
+it("opens an answer when its question is clicked", async () => {
+  renderDemo(demoPaths.faqs);
+  const first = within(main()).getAllByRole("button")[0];
+  await userEvent.click(first);
+  expect(first.getAttribute("aria-expanded")).toBe("true");
+});
+
+it("leaves the contacts to the footer on the FAQs page", () => {
+  renderDemo(demoPaths.faqs);
+  expect(within(main()).queryByRole("link", { name: "(02) 8724-4244" })).toBeNull();
+  expect(within(main()).queryByRole("link", { name: "contactus@pagibigfund.gov.ph" })).toBeNull();
+});
+
+it("lays out FAQs as an information page: a navy title band, no guest photo", () => {
+  renderDemo(demoPaths.faqs);
+  const title = screen.getByRole("heading", { level: 1 });
+  expect(title.closest("[data-tone='inverse']")).not.toBeNull();
+  expect(main().querySelector("img")).toBeNull();
+});
+
+it("keeps the unofficial label on the FAQs page", () => {
+  renderDemo(demoPaths.faqs);
+  expect(screen.getByText("Unofficial concept")).toBeTruthy();
 });
 
 it("moves focus to the new page's title and scrolls to the top after a page change", async () => {
