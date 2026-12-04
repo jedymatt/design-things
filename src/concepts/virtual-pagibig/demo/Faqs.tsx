@@ -4,6 +4,7 @@ import {
   AccordionPanel,
   AccordionTrigger,
 } from "../components/Accordion.tsx";
+import { Link } from "../components/Link.tsx";
 import { type FaqBlock, type FaqListItem, faqs } from "./faqs.ts";
 
 /**
@@ -37,7 +38,7 @@ export function Faqs() {
 }
 
 function Block({ block }: { block: FaqBlock }) {
-  if ("paragraph" in block) return <p>{block.paragraph}</p>;
+  if ("paragraph" in block) return <p>{withLinks(block.paragraph)}</p>;
   if (block.list === "bullets") {
     return (
       <ul className="grid list-disc gap-1 pl-6">
@@ -57,7 +58,7 @@ function Block({ block }: { block: FaqBlock }) {
 }
 
 function ListItem({ item }: { item: FaqListItem }) {
-  if (typeof item === "string") return <li>{item}</li>;
+  if (typeof item === "string") return <li>{withLinks(item)}</li>;
   return (
     <li>
       {item.text}
@@ -71,3 +72,20 @@ function ListItem({ item }: { item: FaqListItem }) {
 }
 
 const textOf = (item: FaqListItem) => (typeof item === "string" ? item : item.text);
+
+// A web address in the original's words ("www.pagibigfund.gov.ph"), up to the space or the
+// comma or full stop after it.
+const WEB_ADDRESS = /(www\.[\w.-]+\.[a-z]{2,}(?:\/[\w/-]*)?)/;
+
+/** The original's words, with each web address it mentions made a link to that address. */
+function withLinks(text: string) {
+  return text.split(WEB_ADDRESS).map((part, index) =>
+    index % 2 === 1 ? (
+      <Link key={index} href={`https://${part}`}>
+        {part}
+      </Link>
+    ) : (
+      part
+    ),
+  );
+}

@@ -119,6 +119,22 @@ it("copies the original answers word for word", async () => {
   ).toBeTruthy();
 });
 
+it("makes the web addresses in the answers clickable", async () => {
+  renderDemo(demoPaths.faqs);
+  await userEvent.click(
+    screen.getByRole("button", { name: "How can I access the Virtual Pag-IBIG?" }),
+  );
+  expect(hrefOf(within(main()).getByRole("link", { name: "www.pagibigfund.gov.ph" }))).toBe(
+    "https://www.pagibigfund.gov.ph",
+  );
+  expect(
+    hrefOf(
+      within(main()).getByRole("link", { name: "www.pagibigfundservices.com/virtualpagibig/" }),
+    ),
+  ).toBe("https://www.pagibigfundservices.com/virtualpagibig/");
+  expect(screen.getByText(/to directly access Virtual Pag-IBIG\./)).toBeTruthy();
+});
+
 it("shows how-to answers as numbered steps with their details listed under each step", async () => {
   renderDemo(demoPaths.faqs);
   const question = "How do I create a Virtual Pag-IBIG account using my Loyalty Card Plus?";
