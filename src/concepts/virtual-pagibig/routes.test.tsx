@@ -110,3 +110,11 @@ it("runs the demo inside the Pag-IBIG chrome, with the disclaimer", () => {
   expect(screen.getByRole("dialog")).toBeTruthy();
   expect(screen.queryByRole("navigation", { name: "Concept pages", hidden: true })).toBeNull();
 });
+
+it.each(["/virtual-pagibig/demo/log-in", "/virtual-pagibig/demo/create-account"])(
+  "shows the disclaimer on the auth page %s too",
+  (path) => {
+    renderAt(path);
+    expect(screen.getByRole("dialog")).toBeTruthy();
+  },
+);

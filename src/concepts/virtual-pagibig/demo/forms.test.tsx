@@ -56,14 +56,74 @@ it("says nothing was sent when the record is validated", async () => {
   expect(screen.getByRole("status").textContent).toContain("nothing was sent");
 });
 
-it("submits the log in with Enter and says nothing was sent", async () => {
+it("shows the wrong-password message on every log in, saying the demo checks nothing", async () => {
   renderDemo(demoPaths.logIn);
-  await userEvent.type(screen.getByLabelText("Email address"), "test@example.com{Enter}");
-  expect(screen.getByRole("status").textContent).toContain("nothing was sent");
+  await userEvent.type(screen.getByLabelText("Email address"), "test@example.com");
+  await userEvent.type(screen.getByLabelText("Password"), "secret{Enter}");
+  const alert = screen.getByRole("alert");
+  expect(alert.textContent).toContain("That email and password don't match.");
+  expect(alert.textContent).toContain(
+    "After a few more wrong tries, your account locks for a while.",
+  );
+  expect(alert.textContent).toContain("nothing was sent");
+  expect(hrefOf(within(alert).getByRole("link", { name: "Reset your password" }))).toBe(
+    demoPaths.resetPassword,
+  );
+  expect(document.activeElement).toBe(alert);
+  expect((screen.getByLabelText("Email address") as HTMLInputElement).value).toBe(
+    "test@example.com",
+  );
+  const password = screen.getByLabelText("Password") as HTMLInputElement;
+  expect(password.value).toBe("");
+  expect(password.getAttribute("aria-invalid")).toBe("true");
+  const description = (password.getAttribute("aria-describedby") ?? "")
+    .split(" ")
+    .map((id) => document.getElementById(id)?.textContent ?? "")
+    .join(" ");
+  expect(description).toContain("Check your password and try again. Passwords are case-sensitive.");
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Log in");
 });
 
-it.each([demoPaths.logIn, demoPaths.updateRecords])(
+it("keeps one alert when Log in is pressed twice", async () => {
+  renderDemo(demoPaths.logIn);
+  const logIn = screen.getByRole("button", { name: "Log in" });
+  await userEvent.click(logIn);
+  await userEvent.click(logIn);
+  const alerts = screen.getAllByRole("alert");
+  expect(alerts).toHaveLength(1);
+  expect(document.activeElement).toBe(alerts[0]);
+});
+
+it("gives the log in fields the phone keyboard they need", () => {
+  renderDemo(demoPaths.logIn);
+  const email = screen.getByLabelText("Email address");
+  expect(email.getAttribute("type")).toBe("email");
+  expect(email.getAttribute("inputmode")).toBe("email");
+  expect(email.getAttribute("autocapitalize")).toBe("off");
+  expect(email.getAttribute("spellcheck")).toBe("false");
+});
+
+it("tabs from Email to Log in in visual order", async () => {
+  renderDemo(demoPaths.logIn);
+  screen.getByLabelText("Email address").focus();
+  const expected = [
+    screen.getByRole("link", { name: "Forgot password?" }),
+    screen.getByLabelText("Password"),
+    screen.getByRole("button", { name: "Show password" }),
+    screen.getByRole("button", { name: "Log in" }),
+  ];
+  for (const element of expected) {
+    await userEvent.tab();
+    expect(document.activeElement).toBe(element);
+  }
+});
+
+it("says what logging in is for under the title", () => {
+  renderDemo(demoPaths.logIn);
+  expect(within(main()).getByText("See your savings, loans and contributions.")).toBeTruthy();
+});
+
+it.each([demoPaths.logIn, demoPaths.updateRecords, demoPaths.setPassword])(
   "keeps the browser from filling in real details on %s",
   (path) => {
     renderDemo(path);
@@ -82,14 +142,35 @@ it("hides the password as it's typed", () => {
   expect(screen.getByLabelText("Password").getAttribute("type")).toBe("password");
 });
 
-it("links the log in help to the not-in-demo page and offers create account", () => {
+it("links the log in help to the new help pages and offers create account", () => {
   renderDemo(demoPaths.logIn);
-  for (const name of ["I forgot my password", "First time logging in", "Unlock my account"]) {
-    expect(hrefOf(screen.getByRole("link", { name }))).toBe(demoPaths.notInDemo);
+  expect(hrefOf(screen.getByRole("link", { name: "Forgot password?" }))).toBe(
+    demoPaths.resetPassword,
+  );
+  expect(hrefOf(screen.getByRole("link", { name: "Get help" }))).toBe(demoPaths.troubleLoggingIn);
+  for (const name of ["First time logging in", "Unlock my account"]) {
+    expect(screen.queryByRole("link", { name })).toBeNull();
   }
   expect(hrefOf(within(main()).getByRole("link", { name: "Create account" }))).toBe(
     demoPaths.createAccount,
   );
+});
+
+it("puts Forgot password? beside the Password label, outside it", () => {
+  renderDemo(demoPaths.logIn);
+  expect(screen.getByLabelText("Password").getAttribute("type")).toBe("password");
+  const label = screen.getByText("Password", { selector: "label" });
+  expect(label.querySelector("a")).toBeNull();
+  expect(
+    label.parentElement?.contains(screen.getByRole("link", { name: "Forgot password?" })),
+  ).toBe(true);
+});
+
+it("says the log in is a demo in a quiet line under the title, not a warning box", () => {
+  renderDemo(demoPaths.logIn);
+  const line = screen.getByText(/Demo only: use made-up details/);
+  expect(line.tagName).toBe("P");
+  expect(screen.queryByText("Demo only", { exact: true })).toBeNull();
 });
 
 it("offers three ways to create an account", () => {
@@ -104,7 +185,7 @@ it("offers three ways to create an account", () => {
 it("says nothing was sent even for a made-up email like juan", async () => {
   renderDemo(demoPaths.logIn);
   await userEvent.type(screen.getByLabelText("Email address"), "juan{Enter}");
-  expect(screen.getByRole("status").textContent).toContain("nothing was sent");
+  expect(screen.getByRole("alert").textContent).toContain("nothing was sent");
 });
 
 it("says why a made-up email is flagged instead of only turning it red", async () => {
