@@ -33,7 +33,9 @@ type AccordionTriggerProps = WithClassName<BaseAccordion.Trigger.Props> & {
 
 /**
  * The row's question: Base UI's header and trigger, with a chevron that turns as it opens. The
- * header sticks to the top while its open answer scrolls past, and leaves with its row.
+ * header sticks to the top while its open answer scrolls past, and leaves with its row. While
+ * stuck, a line under it marks where the answer slides beneath (browsers without scroll-state
+ * queries show no line).
  */
 export function AccordionTrigger({
   headingLevel = 3,
@@ -43,11 +45,15 @@ export function AccordionTrigger({
 }: AccordionTriggerProps) {
   const Heading = `h${headingLevel}` as const;
   return (
-    <BaseAccordion.Header render={<Heading />} className="sticky top-0 z-10 bg-ground">
+    <BaseAccordion.Header
+      render={<Heading />}
+      className="sticky top-0 z-10 bg-ground [container-type:scroll-state]"
+    >
       <BaseAccordion.Trigger
         {...trigger}
         className={cn(
           "group flex w-full cursor-pointer items-start justify-between gap-4 py-4 text-left font-medium transition-colors duration-150 hover:text-action",
+          "[@container_scroll-state(stuck:top)]:shadow-[0_1px_0_var(--line)]",
           className,
         )}
       >
