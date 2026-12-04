@@ -1,7 +1,9 @@
 import { Navigate, Route, Routes } from "react-router";
 import { AuthLayout, DemoLayout, GuestLayout } from "./concepts/virtual-pagibig/DemoLayout.tsx";
 import { DocsLayout } from "./concepts/virtual-pagibig/DocsLayout.tsx";
+import { CheckEmail } from "./concepts/virtual-pagibig/demo/CheckEmail.tsx";
 import { CreateAccount } from "./concepts/virtual-pagibig/demo/CreateAccount.tsx";
+import { EmailRecovery } from "./concepts/virtual-pagibig/demo/EmailRecovery.tsx";
 import { Faqs } from "./concepts/virtual-pagibig/demo/Faqs.tsx";
 import { DemoHome } from "./concepts/virtual-pagibig/demo/Home.tsx";
 import { LogIn } from "./concepts/virtual-pagibig/demo/LogIn.tsx";
@@ -32,6 +34,9 @@ export function AppRoutes() {
           <Route element={<AuthLayout />}>
             <Route path="log-in" element={<LogIn />} />
             <Route path="create-account" element={<CreateAccount />} />
+            <Route path="reset-password" element={<EmailRecovery kind="reset" />} />
+            <Route path="unlock-account" element={<EmailRecovery kind="unlock" />} />
+            <Route path="check-email" element={<CheckEmail />} />
           </Route>
         </Route>
         <Route element={<DocsLayout />}>

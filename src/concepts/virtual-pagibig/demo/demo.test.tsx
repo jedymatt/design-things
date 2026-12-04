@@ -235,22 +235,25 @@ it("leaves focus and scroll alone on the first page load under StrictMode too", 
   expect(scrollTo).not.toHaveBeenCalled();
 });
 
-it.each([demoPaths.logIn, demoPaths.createAccount])(
-  "puts %s in the auth layout: only the logo up top, no photo, a slim footer",
-  (path) => {
-    renderDemo(path);
-    const header = screen.getByRole("banner");
-    expect(within(header).getAllByRole("link")).toHaveLength(1);
-    expect(within(header).getByText("Unofficial concept")).toBeTruthy();
-    expect(main().querySelector("img")).toBeNull();
-    const footer = screen.getByRole("contentinfo");
-    expect(within(footer).getByRole("link", { name: "(02) 8724-4244" })).toBeTruthy();
-    expect(within(footer).getByRole("link", { name: "contactus@pagibigfund.gov.ph" })).toBeTruthy();
-    expect(within(footer).getByText(/not connected to pag-ibig fund/i)).toBeTruthy();
-    expect(within(footer).queryByRole("heading", { name: "More" })).toBeNull();
-    expect(within(footer).queryByRole("link", { name: "Tran Nhu Tuan" })).toBeNull();
-  },
-);
+it.each([
+  demoPaths.logIn,
+  demoPaths.createAccount,
+  demoPaths.resetPassword,
+  demoPaths.unlockAccount,
+  demoPaths.checkEmail,
+])("puts %s in the auth layout: only the logo up top, no photo, a slim footer", (path) => {
+  renderDemo(path);
+  const header = screen.getByRole("banner");
+  expect(within(header).getAllByRole("link")).toHaveLength(1);
+  expect(within(header).getByText("Unofficial concept")).toBeTruthy();
+  expect(main().querySelector("img")).toBeNull();
+  const footer = screen.getByRole("contentinfo");
+  expect(within(footer).getByRole("link", { name: "(02) 8724-4244" })).toBeTruthy();
+  expect(within(footer).getByRole("link", { name: "contactus@pagibigfund.gov.ph" })).toBeTruthy();
+  expect(within(footer).getByText(/not connected to pag-ibig fund/i)).toBeTruthy();
+  expect(within(footer).queryByRole("heading", { name: "More" })).toBeNull();
+  expect(within(footer).queryByRole("link", { name: "Tran Nhu Tuan" })).toBeNull();
+});
 
 it.each([demoPaths.logIn, demoPaths.createAccount])(
   "leaves the way home to the logo on %s, with no All services link",

@@ -4,6 +4,7 @@ import { Disclaimer } from "./components/Disclaimer.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { Header } from "./components/Header.tsx";
 import { SlimFooter } from "./components/SlimFooter.tsx";
+import { AccountFlowProvider } from "./demo/AccountFlowProvider.tsx";
 import { demoPaths } from "./demo/paths.ts";
 import { useMoveToNewPage } from "./demo/useMoveToNewPage.ts";
 import { footerGroups, headerLinks, loginHref } from "./site.ts";
@@ -38,13 +39,15 @@ export function GuestLayout() {
   );
 }
 
-/** Log in and Create account: only the logo up top, the page centred, a slim footer. */
+/** Log in, Create account and their help pages: only the logo up top, the page centred, a slim footer. */
 export function AuthLayout() {
   return (
     <>
       <Header homeHref={demoPaths.home} />
       <main className="wrap flex-1 py-10 sm:py-20">
-        <Outlet />
+        <AccountFlowProvider>
+          <Outlet />
+        </AccountFlowProvider>
       </main>
       <SlimFooter />
     </>
