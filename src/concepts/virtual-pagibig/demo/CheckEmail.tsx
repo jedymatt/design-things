@@ -11,21 +11,22 @@ import { ResendCountdown } from "./ResendCountdown.tsx";
  */
 export function CheckEmail() {
   const { email, sent } = useAccountFlow();
-  const to = (email && maskEmail(email)) ?? "your email";
+  const to = (email ? maskEmail(email) : null) ?? "your email";
   const unlock = sent === "unlock-link";
 
   return (
     <div className="mx-auto max-w-[26rem]">
-      <p className="text-center text-label font-normal text-ink-muted">
-        Demo only: nothing was emailed. This is what you'd see next.
-      </p>
-      <span className="mx-auto mt-8 grid size-14 place-items-center rounded-full bg-tint text-action">
+      <span className="mx-auto grid size-14 place-items-center rounded-full bg-tint text-action">
         <Mail aria-hidden className="size-7" strokeWidth={1.75} />
       </span>
       <h1 className="mt-6 text-center text-title">Check your email</h1>
       <p className="mt-3 text-center">
         We sent {unlock ? "an unlock link" : "a temporary password"} to{" "}
         <strong className="font-semibold">{to}</strong>.
+      </p>
+      {/* After the title, where focus lands, so screen readers reach it too. */}
+      <p className="mt-2 text-center text-label font-normal text-ink-muted">
+        Demo only: nothing was emailed. This is what you'd see next.
       </p>
       <ul className="mt-6 list-disc space-y-2 pl-5 text-ink-muted">
         <li>It can take a few minutes to arrive.</li>

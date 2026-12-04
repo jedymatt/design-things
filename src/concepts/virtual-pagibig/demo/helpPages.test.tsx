@@ -231,3 +231,39 @@ it("ends at the not-in-demo page", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Set password and log in" }));
   expect(h1().textContent).toBe("This part isn’t in the demo");
 });
+
+it('falls back to "your email" when Reset is sent empty', async () => {
+  renderDemo(demoPaths.resetPassword);
+  await userEvent.click(screen.getByRole("button", { name: "Email me a temporary password" }));
+  expect(main().textContent).toContain("We sent a temporary password to your email.");
+});
+
+it("keeps focus and speaks again on every resend", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) });
+  renderDemo(demoPaths.checkEmail);
+  await act(() => vi.advanceTimersByTimeAsync(45_000));
+  screen.getByRole("button", { name: "Send it again" }).focus();
+  await user.keyboard("{Enter}");
+  expect(document.activeElement).not.toBe(document.body);
+  expect(document.activeElement?.textContent).toContain("Send again in 0:45");
+  const first = screen.getByRole("status").firstElementChild;
+
+  await act(() => vi.advanceTimersByTimeAsync(45_000));
+  await user.click(screen.getByRole("button", { name: "Send it again" }));
+  const second = screen.getByRole("status").firstElementChild;
+  expect(second?.textContent).toContain("nothing was sent");
+  expect(second).not.toBe(first);
+});
+
+it("says nothing was emailed after the title, where focus lands", () => {
+  renderDemo(demoPaths.checkEmail);
+  const line = screen.getByText("Demo only: nothing was emailed. This is what you'd see next.");
+  expect(h1().compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+it("names each Show button after its field", () => {
+  renderDemo(demoPaths.setPassword);
+  expect(screen.getByRole("button", { name: "Show temporary password" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Show new password" })).toBeTruthy();
+});
