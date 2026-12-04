@@ -24,7 +24,7 @@ The demo should follow the real Virtual Pag-IBIG page by page. FAQs has a real p
 
 - Anything that could pass for the real portal: the disclaimer and "Unofficial concept" label
   stay. No agency photo (the real FAQs panel has one; ours has none).
-- Invented content: answers keep the original's meaning, nothing added.
+- Invented or paraphrased content: answers are the original's words (user's call), nothing added.
 
 ## Approaches
 
@@ -44,9 +44,19 @@ The demo should follow the real Virtual Pag-IBIG page by page. FAQs has a real p
 - Route `/virtual-pagibig/demo/faqs` (`demoPaths.faqs`), its own address so Back works.
 - A full-width navy band (`bg-action`, `data-tone="inverse"`) holding the h1 "Frequently asked
   questions"; below it, the rows in one column up to 45rem wide.
-- The 10 questions as native `<details>`/`<summary>` rows, all closed by default; questions in
-  the original order, sentence case. Answers rewritten shorter in plain words; the three
-  "create an account" answers (Loyalty Card Plus, online, OFWs) as short step lists.
+- The 10 questions as rows of an `Accordion` component (`components/Accordion.tsx`): thin styled
+  wrappers around Base UI's Accordion parts (Root, Item, Header + Trigger, Panel), passing Base UI's
+  props through, per the user's rule that components use as much Base UI as possible. Several rows
+  can be open (`multiple`); closed panels use `hiddenUntilFound`, so find in page opens them. Each
+  question is an h2 under the page's h1. Rows slide open and closed with Base UI's
+  `--accordion-panel-height` and `data-starting-style`/`data-ending-style`; reduced motion stops it.
+  tw-animate-css was considered and rejected: its accordion keyframes don't read Base UI's variable.
+- Content word for word from the real page (user's call). Only structure changes: lettered runs
+  become bullets (options) or numbered steps (how-tos) with each step's details as a sub-list, long
+  paragraphs split, question numbers and list joiners (";", "; and", "; or") dropped. Three slips on
+  the real page are fixed: "(MID)Number" → "(MID) Number", answer 8's duplicated last step, and
+  answer 9's dangling "; and".
+- The Accordion is shown on the Components docs page.
 - No contact panel: the footer's "Need help?" carries the hotline and email (user's call).
 - The footer's "More" group repeats the header's links, so phones (where the header hides them)
   can reach FAQs.

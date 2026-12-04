@@ -109,31 +109,41 @@ it("links FAQs in the footer too, since the header hides its links on phones", (
   expect(hrefOf(within(footer).getByRole("link", { name: "FAQs" }))).toBe(demoPaths.faqs);
 });
 
-it("keeps the original's meaning in the reworded answers", () => {
-  const answer = (question: string) => faqs.find((faq) => faq.question === question)!;
-  expect(answer("How do I create an account with my Loyalty Card Plus?").answer).toBe(
-    "This is the most convenient way.",
-  );
-  expect(answer("What can I do on Virtual Pag-IBIG?").list?.items).toContain(
-    "View the status of your loan",
-  );
+it("copies the original answers word for word", async () => {
+  renderDemo(demoPaths.faqs);
+  await userEvent.click(screen.getByRole("button", { name: "What is Virtual Pag-IBIG?" }));
+  expect(
+    screen.getByText(
+      "The Virtual Pag-IBIG is Pag-IBIG Fund’s online service facility that allows you to safely and conveniently access Pag-IBIG Fund’s services anytime, anywhere using just your smartphone or computer with internet connection.",
+    ),
+  ).toBeTruthy();
 });
 
-it("lists the ten questions in the original order, all closed", () => {
+it("shows how-to answers as numbered steps with their details listed under each step", async () => {
   renderDemo(demoPaths.faqs);
-  const rows = main().querySelectorAll("details");
-  expect([...rows].map((row) => row.querySelector("summary")?.textContent)).toEqual(
-    faqs.map((faq) => faq.question),
-  );
+  const question = "How do I create a Virtual Pag-IBIG account using my Loyalty Card Plus?";
+  await userEvent.click(screen.getByRole("button", { name: question }));
+  const steps = within(main()).getByRole("list", { name: "Steps" });
+  expect(steps.tagName).toBe("OL");
+  const firstStep = within(steps).getAllByRole("listitem")[0];
+  expect(within(firstStep).getByRole("list").tagName).toBe("UL");
+  expect(within(firstStep).getByText("Pag-IBIG Fund Membership ID (MID) Number")).toBeTruthy();
+});
+
+it("lists the ten questions in the original order, all closed, as level-2 headings", () => {
+  renderDemo(demoPaths.faqs);
+  const rows = within(main()).getAllByRole("button");
+  expect(rows.map((row) => row.textContent)).toEqual(faqs.map((faq) => faq.question));
   expect(rows).toHaveLength(10);
-  for (const row of rows) expect(row.open).toBe(false);
+  for (const row of rows) expect(row.getAttribute("aria-expanded")).toBe("false");
+  expect(within(main()).getAllByRole("heading", { level: 2 })).toHaveLength(10);
 });
 
 it("opens an answer when its question is clicked", async () => {
   renderDemo(demoPaths.faqs);
-  const first = main().querySelector("details")!;
-  await userEvent.click(within(first).getByText(faqs[0].question));
-  expect(first.open).toBe(true);
+  const first = within(main()).getAllByRole("button")[0];
+  await userEvent.click(first);
+  expect(first.getAttribute("aria-expanded")).toBe("true");
 });
 
 it("leaves the contacts to the footer on the FAQs page", () => {
