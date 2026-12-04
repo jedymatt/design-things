@@ -148,6 +148,7 @@ it("offers three ways back in, forgot password chosen first", () => {
 
 it.each([
   ["I forgot my password", "Reset your password"],
+  ["I have a temporary password", "Set your password"],
   ["My account is locked", "Unlock your account"],
 ])("continues from %s to %s", async (choice, title) => {
   renderDemo(demoPaths.troubleLoggingIn);
@@ -155,8 +156,6 @@ it.each([
   await userEvent.click(screen.getByRole("button", { name: "Continue" }));
   expect(h1().textContent).toBe(title);
 });
-
-it.todo("continues from I have a temporary password to Set your password");
 
 it("offers the hotline if the email is lost", () => {
   renderDemo(demoPaths.troubleLoggingIn);
@@ -166,4 +165,69 @@ it("offers the hotline if the email is lost", () => {
   expect(hrefOf(within(main()).getByRole("link", { name: "(02) 8724-4244" }))).toBe(
     "tel:+63287244244",
   );
+});
+
+const descriptionOf = (element: HTMLElement) =>
+  (element.getAttribute("aria-describedby") ?? "")
+    .split(" ")
+    .map((id) => document.getElementById(id)?.textContent ?? "")
+    .join(" ");
+
+it("explains the temporary password and asks for a new one", () => {
+  renderDemo(demoPaths.setPassword);
+  expect(h1().textContent).toBe("Set your password");
+  expect(main().textContent).toContain(
+    "Use the temporary password from your email, then choose your own. You'll use it every time you log in.",
+  );
+  expect(screen.getByLabelText("Email address").tagName).toBe("INPUT");
+  expect(descriptionOf(screen.getByLabelText("Temporary password"))).toContain(
+    "From the email we sent you",
+  );
+  expect(screen.getByLabelText("New password").tagName).toBe("INPUT");
+  expect(screen.queryByLabelText(/confirm/i)).toBeNull();
+  expect(screen.getByRole("button", { name: "Set password and log in" })).toBeTruthy();
+  expect(screen.getByText(/Demo only: use made-up details/)).toBeTruthy();
+});
+
+it("ticks each password rule as it's typed", async () => {
+  renderDemo(demoPaths.setPassword);
+  const input = screen.getByLabelText("New password");
+  const item = (label: string) => screen.getByText(label).closest("li")!;
+  const labels = ["8 or more characters", "A capital letter", "A small letter", "A number"];
+  const list = item(labels[0]!).closest("ul")!;
+  expect((input.getAttribute("aria-describedby") ?? "").split(" ")).toContain(list.id);
+
+  await userEvent.type(input, "Abc");
+  const done = () => labels.filter((label) => item(label).textContent?.includes("done"));
+  expect(done()).toEqual(["A capital letter", "A small letter"]);
+
+  await userEvent.type(input, "defg1");
+  expect(done()).toEqual(labels);
+});
+
+it("fills in the email from Reset and locks it", async () => {
+  await sendFrom(demoPaths.resetPassword, "juan.delacruz@gmail.com");
+  await userEvent.click(screen.getByRole("link", { name: "I have it, set my password" }));
+  const email = screen.getByLabelText("Email address") as HTMLInputElement;
+  expect(email.value).toBe("juan.delacruz@gmail.com");
+  expect(email.readOnly).toBe(true);
+});
+
+it("leaves the email editable on a direct visit", () => {
+  renderDemo(demoPaths.setPassword);
+  const email = screen.getByLabelText("Email address") as HTMLInputElement;
+  expect(email.value).toBe("");
+  expect(email.readOnly).toBe(false);
+});
+
+it("leaves a made-up email from Reset editable", async () => {
+  await sendFrom(demoPaths.resetPassword, "juan");
+  await userEvent.click(screen.getByRole("link", { name: "I have it, set my password" }));
+  expect((screen.getByLabelText("Email address") as HTMLInputElement).readOnly).toBe(false);
+});
+
+it("ends at the not-in-demo page", async () => {
+  renderDemo(demoPaths.setPassword);
+  await userEvent.click(screen.getByRole("button", { name: "Set password and log in" }));
+  expect(h1().textContent).toBe("This part isn’t in the demo");
 });

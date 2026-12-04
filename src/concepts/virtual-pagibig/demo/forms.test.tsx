@@ -123,7 +123,7 @@ it("says what logging in is for under the title", () => {
   expect(within(main()).getByText("See your savings, loans and contributions.")).toBeTruthy();
 });
 
-it.each([demoPaths.logIn, demoPaths.updateRecords])(
+it.each([demoPaths.logIn, demoPaths.updateRecords, demoPaths.setPassword])(
   "keeps the browser from filling in real details on %s",
   (path) => {
     renderDemo(path);
