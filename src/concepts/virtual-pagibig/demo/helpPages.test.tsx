@@ -167,6 +167,12 @@ it("offers the hotline if the email is lost", () => {
   );
 });
 
+it("keeps the hotline number on one line", () => {
+  renderDemo(demoPaths.troubleLoggingIn);
+  const hotline = within(main()).getByRole("link", { name: "(02) 8724-4244" });
+  expect(hotline.className).toContain("whitespace-nowrap");
+});
+
 const descriptionOf = (element: HTMLElement) =>
   (element.getAttribute("aria-describedby") ?? "")
     .split(" ")

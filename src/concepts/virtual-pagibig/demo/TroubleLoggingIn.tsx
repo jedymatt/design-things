@@ -63,7 +63,10 @@ export function TroubleLoggingIn() {
       </form>
       <p className="mt-6 rounded-panel bg-tint p-4 text-label font-normal">
         Can't open your email anymore? Call{" "}
-        <Link href={contact.hotlineHref}>{contact.hotline}</Link> and we'll help you change it.
+        <Link href={contact.hotlineHref} className="whitespace-nowrap">
+          {contact.hotline}
+        </Link>{" "}
+        and we'll help you change it.
       </p>
     </div>
   );
